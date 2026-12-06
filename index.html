@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>بیرکاری پۆلی ١١ی زانستی — مەنهەجی نوێ | هەرێمی کوردستان</title>
+  <meta name="description" content="پلاتفۆرمی کارلێکەری بیرکاری پۆلی ١١ی زانستی (مەنهەجی نوێ) بۆ خوێندکارانی کوردستان: وێنەکێشی نەخشە، ژمێرەر و شیکارکەر، یاساکان، پێرستی مامۆستا کارزان نەجمەدین، و تاقیکردنەوەی ڕاهێنان.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Cpolygon points='32,8 54,22 46,52 18,52 10,22' fill='none' stroke='%23DCE3EA' stroke-width='2.5'/%3E%3Cpolygon points='32,16 46,28 32,48 18,28' fill='rgba(197,205,214,0.22)' stroke='%2393C5FD' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-base: #EEF2F6;
+      --bg-surface: rgba(255, 255, 255, 0.78);
+      --bg-surface-strong: rgba(255, 255, 255, 0.94);
+      --bg-subtle: #DCE3EA;
+      --border-hairline: rgba(17, 24, 39, 0.12);
+      --border-strong: rgba(17, 24, 39, 0.24);
+      --text-ink: #111827;
+      --text-muted: #475569;
+      --slate: #C5CDD6;
+      --accent: #0F4C81;
+      --accent-soft: rgba(15, 76, 129, 0.1);
+      --cyan-ice: #0284C7;
+      --ok: #0F766E;
+      --ok-bg: rgba(15, 118, 110, 0.12);
+      --err: #B91C1C;
+      --err-bg: rgba(185, 28, 28, 0.11);
+      --shadow-glass: 0 20px 50px rgba(15, 23, 42, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-base: #0B111A;
+      --bg-surface: rgba(17, 25, 39, 0.8);
+      --bg-surface-strong: rgba(15, 23, 36, 0.95);
+      --bg-subtle: #182232;
+      --border-hairline: rgba(220, 227, 234, 0.14);
+      --border-strong: rgba(220, 227, 234, 0.28);
+      --text-ink: #F1F5F9;
+      --text-muted: #94A3B8;
+      --slate: #334155;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --cyan-ice: #7DD3FC;
+      --ok: #2DD4BF;
+      --ok-bg: rgba(45, 212, 191, 0.14);
+      --err: #F87171;
+      --err-bg: rgba(248, 113, 113, 0.14);
+      --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      overflow-x: hidden; background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(34, 197, 94, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 88% 20%, rgba(250, 204, 21, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(239, 68, 68, 0.18) 0%, transparent 46%);
+      background-attachment: fixed;
+      color: var(--text-ink);
+      font-family: var(--font-sans); line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; min-height: 44px; touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .math-inline, [dir="ltr"] { unicode-bidi: isolate; }
+    .math-inline { display: inline-block; direction: ltr; padding: 0 3px; }
+
+    .scene-backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .svg-dot-grid {
+      position: absolute; inset: 0; opacity: 0.45;
+      background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .scene-backdrop {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(34, 197, 94, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(250, 204, 21, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 52% 82%, rgba(239, 68, 68, 0.20) 0%, transparent 45%),
+        linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(250, 204, 21, 0.08) 50%, rgba(239, 68, 68, 0.08));
+    }
+    html[data-theme="dark"] .window-backdrop { background: rgba(11, 17, 26, 0.65); }
+    html[data-theme="dark"] .scene-backdrop {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(34, 197, 94, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 85% 22%, rgba(250, 204, 21, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 52% 82%, rgba(239, 68, 68, 0.20) 0%, transparent 46%),
+        var(--bg-base);
+    }
+    .glacial-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 45%, var(--bg-base) 100%);
+      opacity: 0.42;
+    }
+    .portal-node:nth-child(1) { border-top: 3px solid #16A34A; }
+    .portal-node:nth-child(2) { border-top: 3px solid #EAB308; }
+    .portal-node:nth-child(3) { border-top: 3px solid #DC2626; }
+    .portal-node:nth-child(4) { border-top: 3px solid #0284C7; }
+    .portal-node:nth-child(5) { border-top: 3px solid #16A34A; }
+
+    .cdn-banner {
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 90;
+      width: min(92vw, 700px); padding: 10px 16px; border-radius: var(--radius-md);
+      background: var(--bg-surface-strong); border: 1px solid var(--err); color: var(--text-ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.9rem;
+      box-shadow: var(--shadow-glass);
+    }
+
+    .hud-home {
+      position: relative; z-index: 10; min-height: 100vh; min-height: 100dvh;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 18px clamp(16px, 3vw, 40px) 98px;
+    }
+    .hud-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .hud-telemetry { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .telemetry-chip {
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em;
+      padding: 5px 10px; border: 1px solid var(--border-hairline); border-radius: 999px;
+      background: var(--bg-surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+    .hud-actions { display: flex; align-items: center; gap: 8px; }
+
+    .hud-center-hero {
+      max-width: 1120px; width: 100%; margin: auto; padding: 24px 0;
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    .hero-title-block {
+      max-width: 640px; background: var(--bg-surface); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg); padding: clamp(18px, 3vw, 28px);
+    }
+    .hero-kicker { margin: 0 0 6px; font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+    .hero-title { margin: 0 0 8px; font-size: clamp(1.65rem, 3.8vw, 2.75rem); line-height: 1.25; font-weight: 700; }
+    .hero-subtitle { margin: 0; font-size: clamp(0.92rem, 1.4vw, 1.05rem); color: var(--text-muted); }
+
+    .portal-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .portal-node {
+      position: relative; display: flex; flex-direction: column; align-items: flex-start;
+      justify-content: space-between; gap: 10px; text-align: right; padding: 16px; min-height: 126px;
+      border: 1px solid var(--border-hairline); border-radius: var(--radius-md);
+      background: var(--bg-surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .portal-node:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--bg-surface-strong); }
+    .portal-index { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+    .portal-line { width: 100%; height: 1px; background: var(--border-hairline); }
+    .portal-name { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+    .portal-cta { font-size: 0.78rem; color: var(--accent); }
+
+    .hud-footer { display: flex; justify-content: center; }
+    .credits-pill {
+      display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-hairline);
+      background: var(--bg-surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      font-size: 0.84rem; color: var(--text-muted);
+    }
+
+    .app-dock {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 60;
+      display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--bg-surface-strong);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow-glass);
+      max-width: calc(100vw - 20px); overflow-x: auto;
+    }
+    .dock-item {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; min-height: 44px;
+      border: 1px solid transparent; border-radius: 999px; background: transparent;
+      font-size: 0.85rem; font-weight: 500; white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .dock-item:hover { background: var(--accent-soft); }
+    .dock-item.active { background: var(--accent); color: #FFFFFF; }
+
+    .btn-primary, .btn-outline, .btn-ghost, .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500;
+      padding: 8px 14px; min-height: 44px; text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #FFFFFF; border: 1px solid var(--accent); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-outline { background: transparent; border: 1px solid var(--border-strong); }
+    .btn-outline:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .btn-ghost { background: transparent; border: 1px solid var(--border-hairline); }
+    .btn-ghost:hover { background: var(--accent-soft); }
+    .icon-btn { min-width: 44px; padding: 8px; background: var(--bg-surface); border: 1px solid var(--border-hairline); font-size: 1.15rem; }
+    .btn-sm { min-height: 44px; padding: 6px 12px; font-size: 0.82rem; }
+
+    .window-backdrop {
+      position: fixed; inset: 0; z-index: 40;
+      background: rgba(238, 242, 246, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .app-window {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      width: min(1160px, calc(100vw - 32px)); height: calc(100vh - 104px); height: calc(100dvh - 104px);
+      z-index: 50; display: flex; flex-direction: column; border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong); background: var(--bg-surface-strong);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow-glass); overflow: hidden;
+    }
+    .app-window[hidden], .window-backdrop[hidden], .math-keyboard[hidden], .cdn-banner[hidden] { display: none !important; }
+    .app-window-compact { width: min(580px, calc(100vw - 32px)); height: auto; max-height: calc(100dvh - 120px); top: 50%; transform: translate(-50%, -50%); }
+
+    .window-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px; border-bottom: 1px solid var(--border-hairline); background: var(--bg-surface); flex-shrink: 0;
+    }
+    .window-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+    .window-code { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
+    .window-title { margin: 0; font-size: 1.08rem; font-weight: 700; }
+    .window-controls { display: flex; align-items: center; gap: 8px; }
+    .window-body { flex: 1; overflow-y: auto; padding: 18px; }
+    .window-body.keyboard-open { padding-bottom: 290px; }
+
+    .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border-hairline); }
+    .subtab-btn { padding: 8px 14px; min-height: 44px; border-radius: 999px; border: 1px solid var(--border-hairline); background: transparent; font-size: 0.88rem; font-weight: 500; }
+    .subtab-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .card { border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-surface); padding: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+    .math-input-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .math-input-wrap .input-control { flex: 1 1 200px; min-width: 0; }
+    .input-control, .select-control {
+      width: 100%; min-height: 44px; padding: 8px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--bg-base); font-size: 0.95rem;
+    }
+    .input-ltr { direction: ltr; text-align: left; font-family: var(--font-mono); }
+    .katex-preview-bar {
+      min-height: 36px; padding: 6px 12px; border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-hairline); background: var(--bg-base);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; margin-bottom: 10px;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+    .preset-chip { min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-hairline); background: var(--bg-base); font-size: 0.82rem; }
+    .preset-chip:hover { border-color: var(--accent); }
+    .step-box { margin-top: 14px; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline); background: var(--bg-base); display: flex; flex-direction: column; gap: 10px; }
+    .step-line { padding: 8px 10px; border-right: 2px solid var(--accent); background: var(--bg-surface); border-radius: 6px; }
+    .msg-error { padding: 10px 14px; border-radius: var(--radius-sm); background: var(--err-bg); color: var(--err); border: 1px solid var(--err); font-size: 0.9rem; }
+    .msg-ok { padding: 10px 14px; border-radius: var(--radius-sm); background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); font-size: 0.9rem; }
+
+    .grapher-layout { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+    .graph-canvas-wrap { position: relative; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: #FFFFFF; overflow: hidden; min-height: 420px; }
+    html[data-theme="dark"] .graph-canvas-wrap { background: #0F172A; }
+    #graph-canvas { width: 100%; height: 460px; display: block; touch-action: none; cursor: crosshair; }
+    .graph-hud-readout {
+      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
+      background: var(--bg-surface-strong); border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono); font-size: 0.78rem; pointer-events: none;
+    }
+    .fn-row { display: flex; align-items: center; gap: 6px; padding: 8px; border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); margin-bottom: 8px; background: var(--bg-base); }
+    .fn-color-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+    .unit-circle-wrap { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: center; }
+
+    .notice-banner { padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--accent-soft); font-size: 0.88rem; margin-bottom: 14px; }
+    .formula-card { border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-base); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .formula-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    
+    .formula-card { cursor: pointer; transition: border-color 0.15s ease; }
+    .formula-card:hover { border-color: var(--accent); }
+    .formula-detail { margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--border-hairline); font-size: 0.86rem; display: flex; flex-direction: column; gap: 6px; }
+    .formula-detail[hidden] { display: none !important; }
+    .formula-toggle-hint { font-size: 0.76rem; color: var(--accent); }
+
+    .formula-math-box { padding: 10px 8px; border-radius: var(--radius-sm); background: var(--bg-surface); overflow-x: auto; text-align: center; max-width: 100%; }
+    .formula-math-box .katex-display { margin: 0.25em 0; }
+    .formula-math-box .katex { font-size: 1em; white-space: normal; }
+
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+    .lesson-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); background: var(--bg-base); margin-bottom: 8px; }
+    .lesson-check-label { display: flex; align-items: flex-start; gap: 10px; flex: 1; cursor: pointer; }
+    .lesson-check-label input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; }
+
+    .quiz-option { width: 100%; text-align: right; justify-content: flex-start; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-base); margin-bottom: 8px; }
+    .quiz-option.correct { border-color: var(--ok); background: var(--ok-bg); }
+    .quiz-option.wrong { border-color: var(--err); background: var(--err-bg); }
+
+    .math-keyboard {
+      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+      width: min(760px, calc(100vw - 16px)); z-index: 70; border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong); background: var(--bg-surface-strong);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow-glass); padding: 10px;
+    }
+    .kb-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .kb-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .kb-tab { min-height: 44px; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-hairline); background: transparent; font-size: 0.78rem; }
+    .kb-tab.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .kb-controls { display: flex; gap: 4px; }
+    .kb-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+    .kb-key { min-height: 44px; border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); background: var(--bg-base); font-size: 0.92rem; font-family: var(--font-mono); display: flex; align-items: center; justify-content: center; padding: 4px; }
+    .kb-key:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .about-credits-card { border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 14px; background: var(--bg-base); margin: 14px 0; }
+    .credit-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-hairline); flex-wrap: wrap; }
+    .credit-row:last-child { border-bottom: none; }
+    .credit-label { color: var(--text-muted); font-size: 0.88rem; }
+
+    @media (max-width: 980px) {
+      .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grapher-layout, .unit-circle-wrap, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      .hide-xs { display: none; }
+      .hud-home { padding: 12px 14px 124px; }
+      .hud-center-hero { padding: 12px 0; gap: 16px; }
+      .hero-title-block { padding: 14px 16px; }
+      .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .portal-node { min-height: 92px; padding: 12px; }
+      .portal-node:last-child { grid-column: 1 / -1; min-height: 76px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .app-window { top: 0; bottom: 0; left: 0; transform: none; width: 100vw; height: 100dvh; border-radius: 0; border: none; }
+      .app-window-compact { top: auto; bottom: 0; transform: none; width: 100vw; height: auto; max-height: 88dvh; border-radius: 18px 18px 0 0; }
+      .window-header { padding: 10px 14px; }
+      .window-title { font-size: 0.98rem; }
+      .window-body { padding: 14px 14px 96px; }
+      .window-body.keyboard-open { padding-bottom: 310px; }
+      .graph-canvas-wrap { min-height: 300px; }
+      #graph-canvas { height: 300px; }
+      .app-dock { bottom: 8px; padding: 4px 6px; gap: 2px; max-width: calc(100vw - 16px); }
+      .dock-item { padding: 6px 9px; font-size: 0.74rem; gap: 4px; }
+      .dock-item svg { width: 16px; height: 16px; }
+      .math-keyboard { bottom: 64px; width: calc(100vw - 12px); padding: 8px; }
+      .kb-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+      .kb-key { font-size: 0.82rem; padding: 2px; }
+      .formula-math-box .katex { font-size: 0.88em; }
+      .lesson-row { flex-direction: column; align-items: stretch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    @media print {
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .scene-backdrop, .hud-home, .app-dock, .window-controls, .math-keyboard, .subtabs, #vault-search-bar { display: none !important; }
+      .app-window { position: static !important; transform: none !important; width: 100% !important; height: auto !important; border: none !important; box-shadow: none !important; background: #FFFFFF !important; }
+      .window-body { overflow: visible !important; padding: 0 !important; }
+      .formula-card { break-inside: avoid; border: 1px solid #999999 !important; margin-bottom: 10px; }
+    }
+  </style>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/dist/three.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/math.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="scene-backdrop" class="scene-backdrop" aria-hidden="true">
+    <div class="svg-dot-grid"></div>
+    <canvas id="hero-canvas" class="hero-canvas"></canvas>
+    <div class="glacial-vignette"></div>
+  </div>
+
+  <div id="cdn-warning-banner" class="cdn-banner" role="alert" hidden>
+    <span>ئاگاداری: هەندێک کتێبخانەی دەرەکی (وەک KaTeX یان math.js) دانەبەزین. بەرنامەکە بە شێوەی بنەڕەتی کار دەکات، تکایە هێڵی ئینتەرنێت بپشکنە.</span>
+    <button type="button" class="btn-ghost btn-sm" id="dismiss-cdn-banner" aria-label="داخستنی ئاگاداری">×</button>
+  </div>
+
+  <main id="hud-home" class="hud-home">
+    <header class="hud-topbar">
+      <div class="hud-telemetry" dir="ltr">
+        
+      </div>
+      <div class="hud-actions">
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="گۆڕینی ڕووناکی و تاریکی">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn-ghost" data-open-window="about" aria-label="دەربارەی پلاتفۆرم">دەربارە</button>
+      </div>
+    </header>
+
+    <section class="hud-center-hero" aria-label="سەرەتا">
+      <div class="hero-title-block">
+        <p class="hero-kicker">مەنهەجی نوێ — هەرێمی کوردستان</p>
+        <h1 class="hero-title">بیرکاری پۆلی ١١ی زانستی</h1>
+        <p class="hero-subtitle">پلاتفۆرمی کارلێکەری شیکارکردن، وێنەکێشانی نەخشە، یاساکان و تاقیکردنەوە</p>
+      </div>
+
+      <nav class="portal-grid" aria-label="بەشە سەرەکییەکان">
+        <button type="button" class="portal-node" data-open-window="grapher">
+          <span class="portal-line" aria-hidden="true"></span>
+          <span class="portal-name">وێنەکێشی نەخشە</span>
+          <span class="portal-cta">کلیک بکە بۆ کردنەوە</span>
+        </button>
+        <button type="button" class="portal-node" data-open-window="solvers">
+          <span class="portal-line" aria-hidden="true"></span>
+          <span class="portal-name">ژمێرەر و شیکارکەر</span>
+          <span class="portal-cta">کلیک بکە بۆ کردنەوە</span>
+        </button>
+        <button type="button" class="portal-node" data-open-window="vault">
+          <span class="portal-line" aria-hidden="true"></span>
+          <span class="portal-name">یاساکانی پۆلی ١١</span>
+          <span class="portal-cta">کلیک بکە بۆ کردنەوە</span>
+        </button>
+        <button type="button" class="portal-node" data-open-window="karzan">
+          <span class="portal-line" aria-hidden="true"></span>
+          <span class="portal-name">ناوەندی مامۆستا کارزان</span>
+          <span class="portal-cta">کلیک بکە بۆ کردنەوە</span>
+        </button>
+        <button type="button" class="portal-node" data-open-window="exam">
+          <span class="portal-line" aria-hidden="true"></span>
+          <span class="portal-name">تاقیکردنەوە و ڕاهێنان</span>
+          <span class="portal-cta">کلیک بکە بۆ کردنەوە</span>
+        </button>
+      </nav>
+    </section>
+
+    <footer class="hud-footer">
+      <div class="credits-pill">
+        <span>دروستکراوە لەلایەن: <strong>نوح هیوا عمر</strong></span>
+        <span aria-hidden="true">·</span>
+        <span>مامۆستای وانە: <strong>مامۆستا کارزان نەجمەدین</strong></span>
+      </div>
+    </footer>
+  </main>
+
+  <nav id="app-dock" class="app-dock" aria-label="لێنکی خێرا">
+    <button type="button" class="dock-item active" data-dock-target="home" aria-label="سەرەتا">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>سەرەتا</span>
+    </button>
+    <button type="button" class="dock-item" data-dock-target="grapher" aria-label="وێنەکێشی نەخشە">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20h18M4 16c3-8 6 4 9-6s4-4 7-5"/></svg>
+      <span>نەخشە</span>
+    </button>
+    <button type="button" class="dock-item" data-dock-target="solvers" aria-label="ژمێرەر و شیکارکەر">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
+      <span>شیکارکەر</span>
+    </button>
+    <button type="button" class="dock-item" data-dock-target="vault" aria-label="یاساکان">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>یاساکان</span>
+    </button>
+    <button type="button" class="dock-item" data-dock-target="karzan" aria-label="ناوەندی مامۆستا کارزان">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+      <span>م. کارزان</span>
+    </button>
+    <button type="button" class="dock-item" data-dock-target="exam" aria-label="تاقیکردنەوە">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>تاقیکردنەوە</span>
+    </button>
+  </nav>
+
+  <div id="window-backdrop" class="window-backdrop" hidden></div>
+
+  <section id="win-grapher" class="app-window" role="dialog" aria-modal="true" aria-labelledby="title-grapher" hidden>
+    <header class="window-header">
+      <div class="window-title-wrap">
+        <h2 id="title-grapher" class="window-title">وێنەکێشی نەخشە و هاوکێشە</h2>
+      </div>
+      <div class="window-controls">
+        <button type="button" class="btn-ghost btn-sm" data-close-window>گەڕانەوە بۆ سەرەتا</button>
+        <button type="button" class="icon-btn" data-close-window aria-label="داخستن">×</button>
+      </div>
+    </header>
+    <div id="grapher-body" class="window-body"></div>
+  </section>
+
+  <section id="win-solvers" class="app-window" role="dialog" aria-modal="true" aria-labelledby="title-solvers" hidden>
+    <header class="window-header">
+      <div class="window-title-wrap">
+        <h2 id="title-solvers" class="window-title">ژمێرەری زانستی و شیکارکەرەکان</h2>
+      </div>
+      <div class="window-controls">
+        <button type="button" class="btn-ghost btn-sm" data-close-window>گەڕانەوە بۆ سەرەتا</button>
+        <button type="button" class="icon-btn" data-close-window aria-label="داخستن">×</button>
+      </div>
+    </header>
+    <div id="solvers-body" class="window-body"></div>
+  </section>
+
+  <section id="win-vault" class="app-window" role="dialog" aria-modal="true" aria-labelledby="title-vault" hidden>
+    <header class="window-header">
+      <div class="window-title-wrap">
+        <h2 id="title-vault" class="window-title">پڕۆگرام و یاساکانی پۆلی ١١ی زانستی</h2>
+      </div>
+      <div class="window-controls">
+        <button type="button" class="btn-ghost btn-sm" data-close-window>گەڕانەوە بۆ سەرەتا</button>
+        <button type="button" class="icon-btn" data-close-window aria-label="داخستن">×</button>
+      </div>
+    </header>
+    <div id="vault-body" class="window-body"></div>
+  </section>
+
+  <section id="win-karzan" class="app-window" role="dialog" aria-modal="true" aria-labelledby="title-karzan" hidden>
+    <header class="window-header">
+      <div class="window-title-wrap">
+        <h2 id="title-karzan" class="window-title">ناوەندی مامۆستا کارزان نەجمەدین</h2>
+      </div>
+      <div class="window-controls">
+        <button type="button" class="btn-ghost btn-sm" data-close-window>گەڕانەوە بۆ سەرەتا</button>
+        <button type="button" class="icon-btn" data-close-window aria-label="داخستن">×</button>
+      </div>
+    </header>
+    <div id="karzan-body" class="window-body"></div>
+  </section>
+
+  <section id="win-exam" class="app-window" role="dialog" aria-modal="true" aria-labelledby="title-exam" hidden>
+    <header class="window-header">
+      <div class="window-title-wrap">
+        <h2 id="title-exam" class="window-title">تاقیکردنەوە و پرسیاری ڕاهێنان</h2>
+      </div>
+      <div class="window-controls">
+        <button type="button" class="btn-ghost btn-sm" data-close-window>گەڕانەوە بۆ سەرەتا</button>
+        <button type="button" class="icon-btn" data-close-window aria-label="داخستن">×</button>
+      </div>
+    </header>
+    <div id="exam-body" class="window-body"></div>
+  </section>
+
+  <section id="win-about" class="app-window app-window-compact" role="dialog" aria-modal="true" aria-labelledby="title-about" hidden>
+    <header class="window-header">
+      <div class="window-title-wrap">
+        <h2 id="title-about" class="window-title">دەربارەی پلاتفۆرم</h2>
+      </div>
+      <div class="window-controls">
+        <button type="button" class="icon-btn" data-close-window aria-label="داخستن">×</button>
+      </div>
+    </header>
+    <div class="window-body">
+      <p>ئەم پلاتفۆرمە تایبەتە بە خوێندکارانی <strong>پۆلی ١١ی زانستی (مەنهەجی نوێ)</strong> لە هەرێمی کوردستان، بۆ ئاسانکاری لە وێنەکێشانی نەخشە، شیکارکردنی هاوکێشە و لاسەنگەکان، پێداچوونەوەی یاساکان و ڕاهێنانی تاقیکردنەوە.</p>
+      <div class="about-credits-card">
+        <div class="credit-row"><span class="credit-label">دروستکراوە لەلایەن</span><span>نوح هیوا عمر</span></div>
+        <div class="credit-row"><span class="credit-label">مامۆستای وانە</span><span>مامۆستا کارزان نەجمەدین</span></div>
+      </div>
+    </div>
+  </section>
+
+  <aside id="math-keyboard" class="math-keyboard" aria-label="کیبۆردی بیرکاری" hidden></aside>
+
+  <script>
+  (function () {
+    'use strict';
+    window.MathApp = window.MathApp || {};
+
+    /* 1. CURRICULUM DATA */
+    const glossary = [
+      { id: 'g1', ku: 'ژمارەی ئاوێتە', en: 'Complex Number', def: 'ژمارەیەکە لە شێوەی a + bi کە تێیدا a بەشی ڕاستەقینە و b بەشی خەیاڵییە و i² = -1.' },
+      { id: 'g2', ku: 'بڕگە قووچەکی', en: 'Conic Section', def: 'چەماوەیەکە لە بڕینی قووچەکێک بە ڕووتەختێک دروست دەبێت (بازنە، هاوتا، ناتەواو، زیاد).' },
+      { id: 'g3', ku: 'لاسەنگە', en: 'Inequality', def: 'ڕستەیەکی بیرکارییە کە دوو بڕ بە یەکێک لە نیشانەکانی <, >, ≤, ≥ بەراورد دەکات.' },
+      { id: 'g4', ku: 'بوار', en: 'Domain', def: 'کۆمەڵەی هەموو بەها ڕێگەپێدراوەکانی گۆڕاوی سەربەخۆ (x) بۆ نەخشەیەک.' },
+      { id: 'g5', ku: 'مەودا', en: 'Range', def: 'کۆمەڵەی هەموو بەها دەرچووەکانی نەخشە (y) کە لە بوارەکەوە بەدەست دێن.' },
+      { id: 'g6', ku: 'دیارخەر', en: 'Discriminant', def: 'بڕی Δ = b² - 4ac لە هاوکێشەی دووجادا کە جۆر و ژمارەی ڕەگەکان دیاری دەکات.' },
+      { id: 'g7', ku: 'لێکەنار', en: 'Asymptote', def: 'هێڵێکە کە چەماوەی نەخشەکە لێی نزیک دەبێتەوە بێ ئەوەی پێی بگات لە بێکۆتاییدا.' },
+      { id: 'g8', ku: 'هاوڕێکی ئاوێتە', en: 'Complex Conjugate', def: 'بۆ z = a + bi، هاوڕێکەکەی بریتییە لە z̄ = a - bi.' }
+    ];
+
+    const chapters = [
+      {
+        id: 'ch1', num: '١', title: 'ژمارە ئاوێتەکان',
+        formulas: [
+          { id: 'f1-1', title: 'پێناسەی یەکەی خەیاڵی و توانەکانی i', latex: 'i = \\sqrt{-1},\\; i^2 = -1,\\; i^3 = -i,\\; i^4 = 1', note: 'توانی i هەر ٤ جار جارێک دووبارە دەبێتەوە.', detail: 'بۆ دۆزینەوەی i^n، ژمارە n دابەشی 4 بکە و تەنها سەیری ماوەی دابەشکردنەکە بکە: ماوەی 0 دەبێتە 1، ماوەی 1 دەبێتە i، ماوەی 2 دەبێتە -1، و ماوەی 3 دەبێتە -i.', exampleLatex: 'i^{23} = i^{4(5)+3} = i^3 = -i', exampleSteps: '23 دابەشی 4 دەکاتە 5 و ماوە 3، کەواتە یەکسانە بە i³ = -i.' },
+          { id: 'f1-2', title: 'کۆکردنەوە و لێدەرکردنی ژمارە ئاوێتەکان', latex: '(a+bi) \\pm (c+di) = (a \\pm c) + (b \\pm d)i', note: 'بەشی ڕاستەقینە لەگەڵ ڕاستەقینە و خەیاڵی لەگەڵ خەیاڵی.', detail: 'لە کاتی کۆکردنەوە یان لێدەرکردنی دوو ژمارەی ئاوێتەدا، بەشە هاوشێوەکان پێکەوە کۆدەکرێنەوە یان لێدەردەکرێن.', exampleLatex: '(5+3i) - (2-4i) = (5-2) + (3+4)i = 3+7i', exampleSteps: 'نیشانەی سالب دەچێتە ناو کەوانەی دووەمەوە (-2 + 4i).' },
+          { id: 'f1-3', title: 'لێکدانی ژمارە ئاوێتەکان', latex: '(a+bi)(c+di) = (ac-bd) + (ad+bc)i', note: 'لەبیرت بێت هەمیشە i² = -1.', detail: 'بە شێوەی دابەشکردن (FOIL) هەموو ڕادەکان لێکبدە، پاشان i² بگۆڕە بۆ -1 و بەشە ڕاستەقینە و خەیاڵییەکان کۆبکەرەوە.', exampleLatex: '(2+3i)(1-2i) = 2 - 4i + 3i - 6i^2 = 8 - i', exampleSteps: 'چونکە -6i² = -6(-1) = +6، ئەوا 2 + 6 = 8.' },
+          { id: 'f1-4', title: 'هاوڕێکی ئاوێتە و دابەشکردن', latex: '\\overline{a+bi}=a-bi,\\quad (a+bi)(a-bi)=a^2+b^2', note: 'بۆ نەهێشتنی i لە ژێرەی کەرتدا بەکاردێت.', detail: 'بۆ دابەشکردنی دوو ژمارەی ئاوێتە، هەردوو سەرە و ژێرەی کەرتەکە لێکبدە لە هاوڕێکی ژێرەکە تا ژێرە ببێتە ژمارەیەکی ڕاستەقینە.', exampleLatex: '\\frac{4+2i}{1+i} \\cdot \\frac{1-i}{1-i} = \\frac{6-2i}{2} = 3-i', exampleSteps: 'ژێرە دەبێتە 1² + 1² = 2 و سەرە دەبێتە 6 - 2i.' },
+          { id: 'f1-5', title: 'بڕی ژمارەی ئاوێتە (دووری لە چەق)', latex: '|z| = |a+bi| = \\sqrt{a^2+b^2}', note: 'دووری خاڵی (a, b) لە خاڵی بنەڕەت (0, 0).', detail: 'بڕی ژمارەی ئاوێتە هەمیشە ژمارەیەکی ڕاستەقینەی نەسالبە و لە تیۆرمی فیساگۆرسەوە وەرگیراوە.', exampleLatex: '|6 - 8i| = \\sqrt{6^2 + (-8)^2} = \\sqrt{100} = 10', exampleSteps: '36 + 64 = 100 و ڕەگی دووجای 100 دەکاتە 10.' },
+          { id: 'f1-6', title: 'هاوکێشەی دووجا بە ڕەگی ئاوێتە', latex: 'x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a},\\quad \\Delta < 0', note: 'کاتێک دیارخەر Δ < 0 بێت، دوو ڕەگی ئاوێتەی هاوڕێک هەن.', detail: 'کاتێک ناو ڕەگ سالب دەبێت (وەک √(-k))، بە شێوەی i√k دەنووسرێت و هاوکێشەکە دوو ڕەگی ئاوێتەی هاوڕێکی دەبێت.', exampleLatex: 'x^2 + 2x + 5 = 0 \\implies x = -1 \\pm 2i', exampleSteps: 'Δ = 4 - 20 = -16، کەواتە x = (-2 ± 4i)/2 = -1 ± 2i.' }
+        ],
+        lessons: [
+          { id: 'l1-1', title: 'ناساندنی ژمارە ئاوێتەکان و توانەکانی i', notes: 'تێگەیشتن لە i = √(-1) و سادەکردنی i^n.' },
+          { id: 'l1-2', title: 'کردارەکان لەسەر ژمارە ئاوێتەکان', notes: 'کۆکردنەوە، لێدەرکردن، لێکدان و دابەشکردن بە هاوڕێک.' }
+        ]
+      },
+      {
+        id: 'ch2', num: '٢', title: 'بڕە ڕێژەییەکان و لاسەنگەکان',
+        formulas: [
+          { id: 'f2-1', title: 'بواری بڕی ڕێژەیی', latex: 'f(x)=\\frac{P(x)}{Q(x)},\\quad \\text{بوار: } \\{x \\in \\mathbb{R} \\mid Q(x) \\neq 0\\}', note: 'بوار بەر لە کورتکردنەوەی کەرتەکە دیاری دەکرێت.', detail: 'بۆ دۆزینەوەی بوار، ژێرە یەکسان بە سفر بکە و ئەو بەهایانەی x دەربکە کە ژێرە دەکەنە سفر، تەنانەت ئەگەر لە سەرەشدا کورت ببنەوە.', exampleLatex: '\\frac{x-3}{x^2-9} \\implies x \\neq 3, -3', exampleSteps: 'چونکە x² - 9 = 0 لە x = 3 و x = -3 سفردەبێت.' },
+          { id: 'f2-2', title: 'لێکەناری ستوونی (Vertical Asymptote)', latex: 'Q(c) = 0 \\;\\text{و}\\; P(c) \\neq 0 \\implies x = c', note: 'ئەگەر سەرە و ژێرە پێکەوە سفربن، دەبێتە کون (Hole) نەک لێکەنار.', detail: 'دوای کورتکردنەوەی ڕادە هاوبەشەکانی سەرە و ژێرە، هەر بەهایەکی x کە ژێرە بکاتە سفر لێکەناری ستوونییە.', exampleLatex: 'f(x)=\\frac{x+1}{x^2-4} \\implies x=2,\\; x=-2', exampleSteps: 'لێکەنارە ستوونییەکان هێڵی x=2 و x=-2 ن.' },
+          { id: 'f2-3', title: 'لێکەناری ئاسۆیی (Horizontal Asymptote)', latex: '\\deg(P)<\\deg(Q) \\Rightarrow y=0;\\; \\deg(P)=\\deg(Q) \\Rightarrow y=\\frac{a_n}{b_m}', note: 'ئەگەر پلەی سەرە گەورەتر بێت، لێکەناری ئاسۆیی نییە.', detail: 'بەراوردی بەرزترین توانی سەرە (n) و ژێرە (m) بکە: ئەگەر n < m ئەوا y=0؛ ئەگەر n = m ئەوا ڕێژەی هاوکۆلکە سەرەکییەکانە.', exampleLatex: 'f(x)=\\frac{6x^2-1}{2x^2+5} \\implies y = \\frac{6}{2} = 3', exampleSteps: 'هەردوو سەرە و ژێرە لە پلەی دووەم دان، بۆیە y = 3.' },
+          { id: 'f2-4', title: 'شیکارکردنی لاسەنگەی دووجا', latex: 'ax^2 + bx + c \\ge 0 \\;\\text{یان}\\; \\le 0', note: 'هێڵی ژمارەکان بکێشە و نیشانەی هەر ماوەیەک بپشکنە.', detail: 'سەرەتا هاوکێشەکە بکە بە سفر بۆ دۆزینەوەی ڕەگەکان، پاشان ڕەگەکان لەسەر هێڵی ژمارەکان دابنێ و بە تاقیکردنەوەی خاڵێک نیشانەی (+ یان -) هەر ماوەیەک دیاری بکە.', exampleLatex: 'x^2 - 4 < 0 \\implies (-2, 2)', exampleSteps: 'ڕەگەکان -2 و 2 ن؛ لە نێوانیاندا نیشانە سالبە (< 0).' },
+          { id: 'f2-6', title: 'سیستەمی هاوکێشەی هێڵی و ڕێسای کرایمەر', latex: 'x = \\frac{D_x}{D},\\quad y = \\frac{D_y}{D},\\quad z = \\frac{D_z}{D} \\; (D \\neq 0)', note: 'بۆ سیستەمی ٢×٢ و ٣×٣ بە دیارخەری (Determinant) بەکاردێت.', detail: 'کاتێک D ≠ 0 بێت سیستەمەکە یەک شیکاری هەیە. ئەگەر D = 0 بێت یان بێکۆتا شیکاری هەیە یان هیچ شیکارێکی نییە.', exampleLatex: '2x+y=5,\\; x-y=1 \\implies D=-3,\\; x=2,\\; y=1', exampleSteps: 'Dx = -6 و Dy = -3، کەواتە x = -6/-3 = 2 و y = -3/-3 = 1.' },
+          { id: 'f2-5', title: 'شیکارکردنی لاسەنگەی ڕێژەیی', latex: '\\frac{P(x)}{Q(x)} \\ge 0', note: 'ڕەگی ژێرە هەرگیز داخراو نییە (هەمیشە کەوانەی کراوە).', detail: 'لای ڕاست بکە بە سفر و کەرتەکان یەکبخە، پاشان ڕەگەکانی سەرە و ژێرە لەسەر هێڵی نیشانەکان دابنێ. ڕەگی ژێرە هەمیشە بە بازنەی کراوە دەمێنێتەوە.', exampleLatex: '\\frac{x-1}{x+2} \\ge 0 \\implies (-\\infty, -2) \\cup [1, +\\infty)', exampleSteps: 'x=1 داخراوە [1] چونکە لە سەرەیە، بەڵام x=-2 کراوەیە (-2) چونکە لە ژێرەیە.' }
+        ],
+        lessons: [
+          { id: 'l2-1', title: 'سادەکردن و لێکدانی بڕە ڕێژەییەکان', notes: 'شییکردنەوەی ڕەگەکان و دیاریکردنی بوار.' },
+          { id: 'l2-2', title: 'شیکارکردنی هاوکێشە و لاسەنگەی ڕێژەیی', notes: 'بەکارهێنانی هێڵی ژمارەکان و نیشانەکان.' }
+        ]
+      },
+      {
+        id: 'ch3', num: '٣', title: 'نەخشەکان و گواستنەوەکان',
+        formulas: [
+          { id: 'f3-1', title: 'بواری نەخشە سەرەکییەکان', latex: '\\sqrt{u(x)} \\Rightarrow u(x) \\ge 0,\\quad \\frac{1}{v(x)} \\Rightarrow v(x) \\neq 0', note: 'ناو ڕەگی جووت نابێت سالب بێت.', detail: 'بۆ نەخشەی ڕادەدار بوار هەموو ℝ ـە؛ بۆ ڕەگی جووت ناوەکەی دەبێت ≥ 0 بێت؛ ئەگەر ڕەگ لە ژێرەی کەرتدا بێت دەبێت > 0 بێت.', exampleLatex: 'f(x)=\\sqrt{x-5} \\implies [5, +\\infty)', exampleSteps: 'x - 5 ≥ 0 دەداتە x ≥ 5.' },
+          { id: 'f3-2', title: 'نەخشەی جووت و نەخشەی تاک', latex: 'f(-x)=f(x) \\;\\text{(جووت)},\\quad f(-x)=-f(x) \\;\\text{(تاک)}', note: 'جووت هاوئەندازەیە دەوری تەوەرەی y؛ تاک دەوری چەق (0,0).', detail: 'بۆ پشکنین، (-x) لە شوێنی x دابنێ: ئەگەر هەمان نەخشە دەرچوو جووتە، ئەگەر هەموو نیشانەکان پێچەوانە بوون تاکە.', exampleLatex: 'f(x)=x^2+1 \\Rightarrow f(-x)=(-x)^2+1=f(x)', exampleSteps: 'چونکە توانەکان جووتن، نەخشەکە جووتە.' },
+          { id: 'f3-3', title: 'گواستنەوەی ئاسۆیی و ستوونی', latex: 'g(x) = a\\,f(x - h) + k', note: 'h گواستنەوەی ئاسۆییە (پێچەوانەی نیشانە) و k ستوونییە.', detail: '(x - h) واتا h یەکە بۆ ڕاست و (x + h) واتا h یەکە بۆ چەپ. +k واتا بۆ سەرەوە و -k بۆ خوارەوە. a کشان یان ڕەنگدانەوەیە.', exampleLatex: 'y = (x-3)^2 + 2', exampleSteps: 'چەماوەی y=x² دەگوازرێتەوە 3 یەکە بۆ ڕاست و 2 یەکە بۆ سەرەوە.' },
+          { id: 'f3-4', title: 'ڕەنگدانەوە لە دەوری تەوەرەکان', latex: 'y = -f(x) \\;\\text{(دەوری x)},\\quad y = f(-x) \\;\\text{(دەوری y)}', note: 'سالب لە دەرەوە دەوری تەوەرەی x ـە، سالب لە ناوەوە دەوری y.', detail: 'کاتێک نەخشە لێکدەدرێت لە -1، هەموو بەهاکانی y نیشانەیان دەگۆڕێت (ڕەنگدانەوە دەوری تەوەرەی x).', exampleLatex: 'y = -x^2', exampleSteps: 'ڕەنگدانەوەی y=x² لە دەوری تەوەرەی x بە ئاراستەی خوارەوە.' },
+          { id: 'f3-5', title: 'لێکدانی نەخشەکان (Composition)', latex: '(f \\circ g)(x) = f(g(x))', note: 'هەمیشە لە ناوەوە (g) بۆ دەرەوە (f) جێبەجێ دەکرێت.', detail: 'سەرەتا بەهای g(x) بدۆزەرەوە، پاشان ئەنجامەکە وەک تێخستە (Input) بخەرە ناو نەخشەی f ـەوە.', exampleLatex: 'f(x)=3x-2,\\; g(x)=x^2 \\Rightarrow (f\\circ g)(2)=f(4)=10', exampleSteps: 'g(2) = 4 پاشان f(4) = 3(4) - 2 = 10.' },
+          { id: 'f3-6', title: 'نەخشەی پێچەوانە', latex: 'f(f^{-1}(x)) = x,\\quad f^{-1}(f(x)) = x', note: 'چەماوەی f و f⁻¹ هاوئەندازەن لە دەوری هێڵی y = x.', detail: 'بۆ دۆزینەوەی f⁻¹(x): ١) f(x) بگۆڕە بۆ y، ٢) شوێنی x و y بگۆڕە، ٣) هاوکێشەکە بۆ y شیکار بکە.', exampleLatex: 'f(x)=2x+4 \\implies f^{-1}(x)=\\frac{x-4}{2}', exampleSteps: 'x = 2y + 4 ⟹ 2y = x - 4 ⟹ y = (x-4)/2.' }
+        ],
+        lessons: [
+          { id: 'l3-1', title: 'بوار و مەودای نەخشە جۆراوجۆرەکان', notes: 'نەخشەی ڕێژەیی، ڕەگی دووجا و بەهای ڕەها.' },
+          { id: 'l3-2', title: 'گواستنەوەی چەماوە و نەخشەی پێچەوانە', notes: 'ڕەنگدانەوە لە دەوری تەوەرەکان و هێڵی y=x.' }
+        ]
+      },
+      {
+        id: 'ch4', num: '٤', title: 'نەخشەی تواندار و لۆگاریتمی',
+        formulas: [
+          { id: 'f4-1', title: 'نەخشەی تواندار (گەشە و پوکانەوە)', latex: 'f(x) = a \\cdot b^x,\\quad b>0,\\; b \\neq 1', note: 'ئەگەر b > 1 گەشەیە؛ ئەگەر 0 < b < 1 پوکانەوەیە.', detail: 'لە نەخشەی توانداردا بوار (-∞, +∞) ـە، مەودا (0, +∞) ـە (کاتێک a>0)، و لێکەناری ئاسۆیی بریتییە لە y = 0.', exampleLatex: 'f(x) = 2^x \\implies f(0)=1,\\; y=0 \\text{ لێکەنار}', exampleSteps: 'لە خاڵی (0, 1) تەوەرەی y دەبڕێت.' },
+          { id: 'f4-2', title: 'پێناسەی لۆگاریتم و گۆڕینی شێوە', latex: '\\log_b(x) = y \\iff b^y = x \\quad (x > 0)', note: 'لۆگاریتمی ژمارەی سالب یان سفر پێناسە نەکراوە.', detail: 'لۆگاریتم نەخشەی پێچەوانەی تواندارە. بوارەکەی (0, +∞) ـە و لێکەناری ستوونی بریتییە لە x = 0.', exampleLatex: '\\log_3(81) = 4 \\iff 3^4 = 81', exampleSteps: '٣ بە توانی ٤ دەکاتە ٨١.' },
+          { id: 'f4-3', title: 'یاساکانی کۆکردنەوە و لێدەرکردن لە لۆگاریتم', latex: '\\log_b(xy)=\\log_b x+\\log_b y,\\quad \\log_b\\left(\\frac{x}{y}\\right)=\\log_b x-\\log_b y', note: 'لێکدان دەبێتە کۆکردنەوە، دابەشکردن دەبێتە لێدەرکردن.', detail: 'ئەم دوو یاسایە بۆ کورتکردنەوەی چەند لۆگاریتمێک بۆ یەک لۆگاریتم یان فراوانکردنی بەکاردێن.', exampleLatex: '\\log(5) + \\log(20) = \\log(100) = 2', exampleSteps: '5 × 20 = 100 و log₁₀(100) = 2.' },
+          { id: 'f4-4', title: 'یاسای توان و گۆڕینی بنچینە', latex: '\\log_b(x^k)=k\\log_b x,\\quad \\log_b(x)=\\frac{\\ln x}{\\ln b}', note: 'گۆڕینی بنچینە بۆ هەژمارکردنی هەر لۆگاریتمێک بە ژمێرەر.', detail: 'توانی ناو لۆگاریتم دەکرێت بێتە پێش لۆگاریتمەکە و ببێتە هاوکۆلکە.', exampleLatex: '\\log_2(8) = 3\\log_2(2) = 3', exampleSteps: '8 = 2³ و توانەکە دێتە پێشەوە.' },
+          { id: 'f4-5', title: 'لۆگاریتمی سروشتی (ln) و بنچینەی e', latex: '\\ln(e^x) = x,\\quad e^{\\ln x} = x,\\quad \\ln(e)=1,\\; \\ln(1)=0', note: 'e ≈ 2.71828 ژمارەی ئۆیلەرە.', detail: 'لۆگاریتمی سروشتی (ln) بنچینەکەی بریتییە لە ژمارەی e و لە زۆربەی هاوکێشەکانی گەشە و پوکانەوەدا بەکاردێت.', exampleLatex: '\\ln(x-2)=0 \\implies x-2 = e^0 = 1 \\implies x=3', exampleSteps: 'هەر ژمارەیەک بە توانی سفر دەکاتە 1.' },
+          { id: 'f4-6', title: 'سوودی لێکدراو و سوودی بەردەوام', latex: 'A = P\\left(1+\\frac{r}{n}\\right)^{nt},\\quad A = Pe^{rt}', note: 'P بڕی سەرەکی، r ڕێژەی ساڵانە (دەیی)، t کات بە ساڵ.', detail: 'کاتێک سوود n جار لە ساڵێکدا هەژمار دەکرێت فۆرمولی یەکەم بەکاربهێنە، و کاتێک بەردەوام بێت Pe^(rt) بەکاربهێنە.', exampleLatex: '1000\\left(1+\\frac{0.06}{12}\\right)^{12(2)}', exampleSteps: 'r = 6% دەبێتە 0.06 و مانگانە واتا n = 12.' }
+        ],
+        lessons: [
+          { id: 'l4-1', title: 'نەخشەی تواندار و گەشە و پوکانەوە', notes: 'وێنەکێشان و لێکەناری ئاسۆیی y=0.' },
+          { id: 'l4-2', title: 'یاساکانی لۆگاریتم و هاوکێشە لۆگاریتمییەکان', notes: 'پشکنینی ڕەگە نامۆکان (پێویستە ناو لۆگاریتم > 0 بێت).' }
+        ]
+      },
+      {
+        id: 'ch5', num: '٥', title: 'سێگۆشەزانی و هاوئەنجامەکان',
+        formulas: [
+          { id: 'f5-1', title: 'گۆڕینی نێوان پلە و ڕادیان', latex: '\\text{ڕادیان} = \\text{پلە} \\cdot \\frac{\\pi}{180},\\quad \\text{پلە} = \\text{ڕادیان} \\cdot \\frac{180}{\\pi}', note: 'π ڕادیان یەکسانە بە 180°.', detail: 'بۆ گۆڕین لە پلەوە بۆ ڕادیان لێکبدە لە π/180، و بە پێچەوانەوە لێکبدە لە 180/π.', exampleLatex: '\\frac{5\\pi}{6} \\cdot \\frac{180^\\circ}{\\pi} = 150^\\circ', exampleSteps: 'π لەگەڵ π کورت دەبێتەوە و 180/6 = 30.' },
+          { id: 'f5-2', title: 'شەش ڕێژە سێگۆشەییەکە و پێچەوانەکان', latex: '\\csc\\theta=\\frac{1}{\\sin\\theta},\\; \\sec\\theta=\\frac{1}{\\cos\\theta},\\; \\cot\\theta=\\frac{1}{\\tan\\theta}', note: 'tan θ = sin θ / cos θ.', detail: 'لە بازنەی یەکەدا x = cos θ و y = sin θ، و هەر کات ژێرە سفربوو ڕێژەکە نادیارە.', exampleLatex: '\\sec(60^\\circ) = \\frac{1}{\\cos(60^\\circ)} = \\frac{1}{0.5} = 2', exampleSteps: 'کۆساینی 60° یەکسانە بە 1/2، پێچەوانەکەی 2 ـە.' },
+          { id: 'f5-3', title: 'هاوئەنجامەکانی فیساگۆرس', latex: '\\sin^2\\theta + \\cos^2\\theta = 1,\\; 1+\\tan^2\\theta=\\sec^2\\theta,\\; 1+\\cot^2\\theta=\\csc^2\\theta', note: 'گرنگترین هاوئەنجامەکان بۆ سەلماندن و سادەکردن.', detail: 'بە دابەشکردنی sin²θ + cos²θ = 1 بەسەر cos²θ دا دووەم و بەسەر sin²θ دا سێیەم بەدەست دێت.', exampleLatex: '\\frac{1-\\cos^2\\theta}{\\sin\\theta} = \\frac{\\sin^2\\theta}{\\sin\\theta} = \\sin\\theta', exampleSteps: '1 - cos²θ = sin²θ بەپێی هاوئەنجامی یەکەم.' },
+          { id: 'f5-4', title: 'نیشانەی چارەکەکان (A-S-T-C) و گۆشەی ئاماژە', latex: 'I: \\text{هەموو (+)},\\; II: \\sin(+),\\; III: \\tan(+),\\; IV: \\cos(+)', note: 'گۆشەی ئاماژە هەمیشە تیژە (نێوان 0° و 90°).', detail: 'لە چارەکی II دا θ′ = 180°-θ، لە III دا θ′ = θ-180°، لە IV دا θ′ = 360°-θ.', exampleLatex: '\\sin(150^\\circ) = +\\sin(30^\\circ) = \\frac{1}{2}', exampleSteps: '150° لە چارەکی دووەمدایە کە sin موجەبە.' },
+          { id: 'f5-5', title: 'کۆ و جیاوازی دوو گۆشە', latex: '\\sin(A\\pm B)=\\sin A\\cos B \\pm \\cos A\\sin B,\\; \\cos(A\\pm B)=\\cos A\\cos B \\mp \\sin A\\sin B', note: 'لە cos دا نیشانەی ناوەڕاست پێچەوانە دەبێتەوە.', detail: 'بۆ دۆزینەوەی بەهای تەواوی گۆشەکانی وەک 75° (45°+30°) یان 15° (45°-30°) بەکاردێن.', exampleLatex: '\\cos(75^\\circ)=\\cos(45^\\circ+30^\\circ)=\\frac{\\sqrt{6}-\\sqrt{2}}{4}', exampleSteps: '(√2/2)(√3/2) - (√2/2)(1/2) = (√6 - √2)/4.' },
+          { id: 'f5-6', title: 'هاوئەنجامەکانی دوو ئەوەندەی گۆشە', latex: '\\sin(2\\theta)=2\\sin\\theta\\cos\\theta,\\; \\cos(2\\theta)=\\cos^2\\theta-\\sin^2\\theta', note: 'هەروەها cos(2θ) = 1 - 2sin²θ = 2cos²θ - 1.', detail: 'کاتێک بەهای sin θ یان cos θ ت هەیە و دەتەوێت ڕێژەی 2θ بدۆزیتەوە بەکاردێت.', exampleLatex: '\\sin(2\\theta)=2(3/5)(4/5)=\\frac{24}{25}', exampleSteps: 'بۆ گۆشەیەک لە چارەکی یەکەم کە sin=3/5 و cos=4/5.' },
+          { id: 'f5-8', title: 'هاوئەنجامەکانی نیو ئەوەندەی گۆشە (Half-Angle)', latex: '\\sin\\frac{\\theta}{2}=\\pm\\sqrt{\\frac{1-\\cos\\theta}{2}},\\; \\cos\\frac{\\theta}{2}=\\pm\\sqrt{\\frac{1+\\cos\\theta}{2}}', note: 'نیشانەی + یان - بەپێی چارەکی گۆشەی θ/2 دیاری دەکرێت.', detail: 'بۆ دۆزینەوەی بەهای تەواوی گۆشەکانی وەک 15° (30°/2) یان 22.5° (45°/2) بەکاردێت.', exampleLatex: '\\cos(15^\\circ)=\\sqrt{\\frac{1+\\cos(30^\\circ)}{2}}=\\frac{\\sqrt{2+\\sqrt{3}}}{2}', exampleSteps: 'چونکە 15° لە چارەکی یەکەمدایە نیشانەکەی موجەبە.' },
+          { id: 'f5-7', title: 'یاسای ساین و یاسای کۆساین', latex: '\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C},\\quad c^2=a^2+b^2-2ab\\cos C', note: 'یاسای کۆساین بۆ هەموو جۆرە سێگۆشەیەک دەبێت.', detail: 'کاتێک دوو لا و گۆشەی نێوانیان (SAS) یان سێ لا (SSS) هەبێت یاسای کۆساین بەکاربهێنە؛ لە بارودۆخەکانی تردا یاسای ساین.', exampleLatex: 'c^2 = 3^2 + 4^2 - 2(3)(4)\\cos(60^\\circ) = 13', exampleSteps: 'cos(60°) = 0.5، کەواتە 9 + 16 - 12 = 13 و c = √13.' }
+        ],
+        lessons: [
+          { id: 'l5-1', title: 'بازنەی یەکە و گۆشەی ئاماژە', notes: 'دۆزینەوەی بەهای تەواو بۆ گۆشە تایبەتەکان.' },
+          { id: 'l5-2', title: 'هاوئەنجامە سێگۆشەییەکان و هاوکێشەکان', notes: 'سەلماندن و شیکارکردنی هاوکێشەی سێگۆشەیی.' }
+        ]
+      },
+      {
+        id: 'ch6', num: '٦', title: 'بڕگە قووچەکییەکان',
+        formulas: [
+          { id: 'f6-1', title: 'هاوکێشەی پێوانەیی بازنە', latex: '(x-h)^2 + (y-k)^2 = r^2', note: 'چەق بریتییە لە (h, k) و نیوەتیرە بریتییە لە r.', detail: 'هەرگیز لەبیر مەکە لای ڕاست r² ـە، بۆیە بۆ دۆزینەوەی نیوەتیرە دەبێت ڕەگی دووجا وەربگریت.', exampleLatex: '(x-2)^2+(y+5)^2=36 \\implies \\text{چەق } (2,-5),\\; r=6', exampleSteps: 'h=2، k=-5 و r=√36=6.' },
+          { id: 'f6-2', title: 'بڕگەی هاوتا (Parabola)', latex: '(x-h)^2=4p(y-k) \\;\\text{(ستوونی)},\\quad (y-k)^2=4p(x-h) \\;\\text{(ئاسۆیی)}', note: 'سەر (h, k) ـە و دووری تیشکۆ لە سەرەوە |p| ـە.', detail: 'ئەگەر x دووجا کرابێت بڕگەکە بۆ سەرەوە (p>0) یان خوارەوە (p<0) دەکرێتەوە؛ ئەگەر y دووجا کرابێت بۆ ڕاست یان چەپ.', exampleLatex: 'y^2 = 16x \\implies 4p=16 \\implies p=4 \\implies \\text{تیشکۆ } (4,0)', exampleSteps: 'دەلیل بریتییە لە x = -4.' },
+          { id: 'f6-3', title: 'بڕگەی ناتەواو (Ellipse)', latex: '\\frac{(x-h)^2}{a^2}+\\frac{(y-k)^2}{b^2}=1,\\quad c^2 = a^2 - b^2 \\; (a>b)', note: 'تەوەرەی گەورە 2a و بچووک 2b و دووری تیشکۆکان 2c.', detail: 'ژێرە گەورەکە هەمیشە a² ـە و ئاراستەی تەوەرەی گەورە دیاری دەکات.', exampleLatex: '\\frac{x^2}{100}+\\frac{y^2}{64}=1 \\implies c=\\sqrt{100-64}=6', exampleSteps: 'تەوەرەی گەورە ئاسۆییە و درێژییەکەی 2a = 20.' },
+          { id: 'f6-4', title: 'بڕگەی زیاد (Hyperbola) و لێکەنارەکانی', latex: '\\frac{(x-h)^2}{a^2}-\\frac{(y-k)^2}{b^2}=1,\\quad c^2 = a^2 + b^2', note: 'لێکەنارەکان: y - k = ±(b/a)(x - h) کاتێک x² موجەب بێت.', detail: 'لە بڕگەی زیاددا ئەوەی نیشانەکەی موجەبە a² ـە (مەرج نییە گەورەتر بێت لە b²).', exampleLatex: '\\frac{x^2}{9}-\\frac{y^2}{16}=1 \\implies c=\\sqrt{9+16}=5,\\; y=\\pm\\frac{4}{3}x', exampleSteps: 'a=3، b=4، c=5 و لێکەنار y = ±(4/3)x.' },
+          { id: 'f6-6', title: 'چەندلایەکان (گۆشەی ناوەوە و دەرەوە)', latex: 'S = (n-2)\\times 180^\\circ,\\quad \\text{یەک گۆشەی ڕێک} = \\frac{(n-2)180^\\circ}{n}', note: 'کۆی گۆشەکانی دەرەوەی هەر چەندلایەکی قۆقز یەکسانە بە 360°.', detail: 'لە چەندلایەیەکی n لا دا ژمارەی تیرەکان بریتییە لە n(n-3)/2 و یەک گۆشەی دەرەوەی ڕێک یەکسانە بە 360°/n.', exampleLatex: 'n=6 \\implies S=(6-2)\\times 180^\\circ = 720^\\circ', exampleSteps: 'هەر گۆشەیەکی شەشلای ڕێک دەکاتە 720°/6 = 120°.' },
+          { id: 'f6-7', title: 'کەرتە بازنەییەکان و درێژی کەوانە', latex: 's = r\\theta,\\quad A = \\frac{1}{2}r^2\\theta = \\frac{1}{2}rs \\quad (\\theta \\text{ بە ڕادیان})', note: 'هەمیشە گۆشەی ناوەند (θ) بگۆڕە بۆ ڕادیان بەر لە هەژمارکردن.', detail: 'ئەگەر گۆشەکە بە پلە درابوو، سەرەتا بە π/180 لێکبدە تا ببێتە ڕادیان پاشان s = rθ و ڕووبەری کەرت A = ½r²θ بەکاربهێنە.', exampleLatex: 'r=6,\\; \\theta=\\frac{\\pi}{3} \\implies s = 2\\pi,\\; A = 6\\pi', exampleSteps: 's = 6(π/3) = 2π و A = 0.5(36)(π/3) = 6π.' },
+          { id: 'f6-5', title: 'جیاوازی ناوەندی (Eccentricity)', latex: 'e = \\frac{c}{a}', note: 'بازنە e=0، ناتەواو 0<e<1، هاوتا e=1، زیاد e>1.', detail: 'جیاوازی ناوەندی پێوەرێکە بۆ دیاریکردنی ڕادەی درێژبوونەوە یان بازنەیی بڕگە قووچەکییەکە.', exampleLatex: 'a=10,\\; c=6 \\implies e = \\frac{6}{10} = 0.6', exampleSteps: 'چونکە 0 < 0.6 < 1، بڕگەکە ناتەواوە.' }
+        ],
+        lessons: [
+          { id: 'l6-1', title: 'بڕگەی هاوتا (Parabola) و بازنە', notes: 'دۆزینەوەی سەر، تیشکۆ و دەلیل.' },
+          { id: 'l6-2', title: 'بڕگەی ناتەواو (Ellipse) و زیاد (Hyperbola)', notes: 'تەوەرەی گەورە و بچووک، و لێکەنارەکانی زیاد.' }
+        ]
+      },
+      {
+        id: 'ch7', num: '٧', title: 'پاشکۆ و زنجیرەکان، لێکدراوەکان و ئەگەر',
+        formulas: [
+          { id: 'f7-1', title: 'پاشکۆ و زنجیرەی ژمێرەیی', latex: 'a_n = a_1 + (n-1)d,\\quad S_n = \\frac{n}{2}(a_1 + a_n)', note: 'd جیاوازی هاوبەشە: d = a_{n+1} - a_n.', detail: 'لە پاشکۆی ژمێرەییدا هەر ڕادەیەک بە زیادکردنی ژمارەیەکی نەگۆڕ (d) بۆ ڕادەی پێشوو دروست دەبێت.', exampleLatex: '3,7,11,\\dots \\Rightarrow a_{10} = 3 + 9(4) = 39', exampleSteps: 'a₁ = 3 و d = 4، کەواتە S₁₀ = 5(3+39) = 210.' },
+          { id: 'f7-2', title: 'پاشکۆ و زنجیرەی ئەندازەیی سنووردار', latex: 'a_n = a_1 r^{n-1},\\quad S_n = \\frac{a_1(1-r^n)}{1-r} \\; (r \\neq 1)', note: 'r ڕێژەی هاوبەشە: r = a_{n+1} / a_n.', detail: 'هەر ڕادەیەک بە لێکدانی ڕادەی پێشوو لە ژمارەیەکی نەگۆڕ (r) دروست دەبێت.', exampleLatex: '2, 6, 18, \\dots \\Rightarrow a_5 = 2(3)^4 = 162', exampleSteps: 'a₁ = 2 و r = 3.' },
+          { id: 'f7-3', title: 'زنجیرەی ئەندازەیی بێکۆتا', latex: 'S_\\infty = \\frac{a_1}{1-r},\\quad |r| < 1', note: 'ئەگەر |r| ≥ 1 بێت زنجیرەکە لێکدوورە و کۆی نییە.', detail: 'تەنها کاتێک ڕێژەی هاوبەش لە نێوان -1 و 1 دا بێت دەتوانرێت سەرجەمی هەموو ڕادەکان تا بێکۆتا بدۆزرێتەوە.', exampleLatex: '12 + 4 + \\frac{4}{3} + \\dots = \\frac{12}{1 - 1/3} = 18', exampleSteps: 'r = 1/3 < 1، کەواتە 12 / (2/3) = 18.' },
+          { id: 'f7-4', title: 'ڕیزکردن (Permutations)', latex: 'P(n,r) = \\frac{n!}{(n-r)!}', note: 'کاتێک ڕیزبەندی یان پلە گرنگ بێت بەکاردێت.', detail: 'بۆ نموونە هەڵبژاردنی سەرۆک و جێگر، یان ڕیزکردنی پیت و ژمارە لە شوێنی دیاریکراودا.', exampleLatex: 'P(5,2) = \\frac{5!}{3!} = 5 \\cdot 4 = 20', exampleSteps: 'دوو شوێن لە ٥ کەس بە گرنگیدان بە ڕیزبەندی.' },
+          { id: 'f7-5', title: 'هەڵبژاردن (Combinations)', latex: 'C(n,r) = \\binom{n}{r} = \\frac{n!}{r!(n-r)!}', note: 'کاتێک ڕیزبەندی گرنگ نەبێت (وەک پێکهێنانی لیژنە).', detail: 'لە هەڵبژاردندا تەنها کۆمەڵەکە گرنگە نەک ئەوەی کێ یەکەم یان دووەم هەڵبژێردراوە.', exampleLatex: 'C(6,3) = \\frac{6 \\cdot 5 \\cdot 4}{3 \\cdot 2 \\cdot 1} = 20', exampleSteps: 'هەڵبژاردنی لیژنەیەکی ٣ کەسی لە ٦ کەس.' },
+          { id: 'f7-7', title: 'کراوەی دوو ڕادەدار (Binomial Theorem)', latex: '(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k', note: 'ژمارەی ڕادەکان لە کراوەی (a+b)^n دا یەکسانە بە n + 1.', detail: 'بۆ دۆزینەوەی ڕادەی k+1 ـەم فۆرمولی T_{k+1} = C(n,k) a^{n-k} b^k بەکاردێت.', exampleLatex: '(x+2)^3 = x^3 + 6x^2 + 12x + 8', exampleSteps: 'C(3,0)x³ + C(3,1)x²(2) + C(3,2)x(4) + C(3,3)(8).' },
+          { id: 'f7-6', title: 'ئەگەری ڕووداوەکان', latex: 'P(A) = \\frac{n(A)}{n(S)},\\quad P(A \\cup B) = P(A)+P(B)-P(A \\cap B)', note: 'بۆ ڕووداوی سەربەخۆ: P(A∩B) = P(A) · P(B).', detail: 'بەهای ئەگەر هەمیشە لە نێوان 0 (مەحاڵ) و 1 (دڵنیا) دایە. ئەگەری تەواوکەر P(A′) = 1 - P(A).', exampleLatex: 'P(\\text{جووت لە زار}) = \\frac{3}{6} = \\frac{1}{2}', exampleSteps: 'ژمارە جووتەکان {2, 4, 6} ن لە کۆی 6 ئەگەر.' }
+        ],
+        lessons: [
+          { id: 'l7-1', title: 'پاشکۆ و زنجیرە ژمێرەیی و ئەندازەییەکان', notes: 'دۆزینەوەی ڕادەی گشتی و سەرجەم.' },
+          { id: 'l7-2', title: 'پرەنسیپی ژماردن، ڕیزکردن، هەڵبژاردن و ئەگەر', notes: 'جیاوازی P و C و ئەگەری ڕووداوە سەربەخۆکان.' }
+        ]
+      }
+    ];
+    const questions = [
+      { id: 'q1-1', chapterId: 'ch1', q: 'بەهای i³⁷ یەکسانە بە چەند؟', qLatex: 'i^{37} = ?', options: ['1', 'i', '-1', '-i'], correctIndex: 1, explanation: 'کاتێک 37 دابەشی 4 دەکەین، ماوەکەی دەکاتە 1، کەواتە i³⁷ = i¹ = i.', trapNote: 'ئاگاداربە 37 دابەشی 2 مەکە، هەمیشە توانەکە دابەشی 4 دەکرێت.' },
+      { id: 'q1-2', chapterId: 'ch1', q: 'ئەنجامی لێکدانی (2 + 3i)(2 - 3i) چەندە؟', qLatex: '(2+3i)(2-3i) = ?', options: ['13', '-5', '4 - 9i', '5'], correctIndex: 0, explanation: 'بەپێی یاسای (a+bi)(a-bi) = a² + b²: دەکاتە 2² + 3² = 4 + 9 = 13.', trapNote: 'هەڵەی باو: 4 - 9 = -5، چونکە i² = -1 دەبێتە +9.' },
+      { id: 'q1-3', chapterId: 'ch1', q: 'بڕی (Modulus) ژمارەی ئاوێتەی z = 6 - 8i چەندە؟', qLatex: '|6 - 8i| = ?', options: ['14', '2', '10', '100'], correctIndex: 2, explanation: '|z| = √(6² + (-8)²) = √(36 + 64) = √100 = 10.', trapNote: 'بیرت بێت ڕەگی دووجا وەربگریت لە کۆتاییدا.' },
+      { id: 'q1-4', chapterId: 'ch1', q: 'سادەکراوەی (4 + 2i) / (1 + i) بریتییە لە:', qLatex: '\\frac{4+2i}{1+i}', options: ['3 + i', '3 - i', '2 - i', '4 + i'], correctIndex: 1, explanation: 'سەرە و ژێرە بە (1 - i) لێکدەدەین: (6 - 2i) / 2 = 3 - i.', trapNote: 'هاوڕێکی (1 + i) بریتییە لە (1 - i).' },
+      { id: 'q1-5', chapterId: 'ch1', q: 'ڕەگەکانی هاوکێشەی x² + 9 = 0 لە کۆمەڵەی ژمارە ئاوێتەکاندا بریتین لە:', qLatex: 'x^2 + 9 = 0', options: ['±3', '±9i', '3i تەنها', '±3i'], correctIndex: 3, explanation: 'x² = -9 ⟹ x = ±√(-9) = ±3i.', trapNote: 'هەر هاوکێشەیەکی دووجا دوو ڕەگی هەیە (+ و -).' },
+      { id: 'q2-1', chapterId: 'ch2', q: 'لێکەناری ستوونی نەخشەی f(x) = (x + 1)/(x² - 9) بریتییە لە:', qLatex: 'f(x)=\\frac{x+1}{x^2-9}', options: ['x = -1', 'y = 0', 'x = 3, x = -3', 'x = 9'], correctIndex: 2, explanation: 'ژێرە یەکسان بە سفر دەکەین: x² - 9 = 0 ⟹ x = 3 یان x = -3.', trapNote: 'سەرە ناکرێتە سفر بۆ دۆزینەوەی لێکەناری ستوونی.' },
+      { id: 'q2-2', chapterId: 'ch2', q: 'لێکەناری ئاسۆیی نەخشەی f(x) = (6x² - 1)/(2x² + 5) بریتییە لە:', qLatex: 'f(x)=\\frac{6x^2-1}{2x^2+5}', options: ['y = 3', 'y = 0', 'y = -1/5', 'لێکەناری ئاسۆیی نییە'], correctIndex: 0, explanation: 'چونکە پلەی سەرە و ژێرە یەکسانە (پلە ٢)، لێکەناری ئاسۆیی بریتییە لە 6 / 2 = 3.', trapNote: 'تەنها هاوکۆلکەی بەرزترین توان وەردەگیرێت.' },
+      { id: 'q2-3', chapterId: 'ch2', q: 'کۆمەڵەی شیکاری لاسەنگەی x² - 4 < 0 بریتییە لە:', qLatex: 'x^2 - 4 < 0', options: ['(-∞, -2) ∪ (2, ∞)', '(-2, 2)', '[-2, 2]', '(2, ∞)'], correctIndex: 1, explanation: 'ڕەگەکان -2 و 2 ن. لە نێوان (-2, 2) نیشانەی x²-4 سالبە (< 0).', trapNote: 'نیشانەی < واتا کەوانەی کراوە.' },
+      { id: 'q2-4', chapterId: 'ch2', q: 'بوار (Domain)ی بڕی ڕێژەیی (x - 3)/(x² - 5x + 6) بریتییە لە:', qLatex: '\\frac{x-3}{x^2-5x+6}', options: ['ℝ \\ {2, 3}', 'ℝ \\ {3}', 'ℝ \\ {-2, -3}', 'ℝ'], correctIndex: 0, explanation: 'ژێرە شیدەکەینەوە: (x - 2)(x - 3) = 0 ⟹ x ≠ 2, x ≠ 3.', trapNote: 'هەرگیز پێش دیاریکردنی بوار، (x-3) کورت مەکەرەوە!' },
+      { id: 'q2-5', chapterId: 'ch2', q: 'کۆمەڵەی شیکاری (x - 1)/(x + 2) ≥ 0 کامەیە؟', qLatex: '\\frac{x-1}{x+2} \\ge 0', options: ['[-2, 1]', '(-∞, -2] ∪ [1, ∞)', '(-2, 1]', '(-∞, -2) ∪ [1, ∞)'], correctIndex: 3, explanation: 'x = 1 دادەخرێت [1, ∞) بەڵام x = -2 لە ژێرەدایە بۆیە بە کراوەیی (-∞, -2) دەمێنێتەوە.', trapNote: 'ڕەگی ژێرە هەرگیز داخراو نییە.' },
+      { id: 'q3-1', chapterId: 'ch3', q: 'بواری نەخشەی f(x) = √(x - 5) بریتییە لە:', qLatex: 'f(x)=\\sqrt{x-5}', options: ['(5, ∞)', '[5, ∞)', '(-∞, 5]', 'ℝ'], correctIndex: 1, explanation: 'ناو ڕەگی دووجا نابێت سالب بێت: x - 5 ≥ 0 ⟹ x ≥ 5، واتا [5, ∞).', trapNote: 'سفر لە ناو ڕەگی دووجادا ڕێگەپێدراوە.' },
+      { id: 'q3-2', chapterId: 'ch3', q: 'ئەگەر f(x) = 3x - 2 و g(x) = x²، ئەوا (f ∘ g)(2) چەندە؟', qLatex: '(f \\circ g)(2) = ?', options: ['16', '10', '4', '12'], correctIndex: 1, explanation: 'سەرەتا g(2) = 2² = 4، پاشان f(4) = 3(4) - 2 = 10.', trapNote: 'لە ڕاستەوە بۆ چەپ جێبەجێ دەکرێت.' },
+      { id: 'q3-3', chapterId: 'ch3', q: 'نەخشەی پێچەوانەی f(x) = (x + 3) / 4 بریتییە لە:', qLatex: 'f^{-1}(x) = ?', options: ['4x - 3', '4x + 3', '(x - 3)/4', '4 / (x + 3)'], correctIndex: 0, explanation: 'x = (y + 3)/4 ⟹ 4x = y + 3 ⟹ y = 4x - 3.', trapNote: 'تەنها نیشانەی + مەگۆڕە بۆ -، دەبێت کردارەکانیش پێچەوانە بکەیتەوە.' },
+      { id: 'q3-4', chapterId: 'ch3', q: 'گواستنەوەی y = |x + 4| - 3 لە y = |x| ـەوە چۆنە؟', qLatex: 'y = |x+4| - 3', options: ['٤ بۆ ڕاست، ٣ بۆ سەرەوە', '٤ بۆ چەپ، ٣ بۆ سەرەوە', '٤ بۆ چەپ، ٣ بۆ خوارەوە', '٤ بۆ ڕاست، ٣ بۆ خوارەوە'], correctIndex: 2, explanation: '+4 لە ناو |x+4| واتا ٤ یەکە بۆ چەپ، و -3 لە دەرەوە واتا ٣ یەکە بۆ خوارەوە.', trapNote: 'گواستنەوەی ئاسۆیی پێچەوانەی نیشانەکەیەتی.' },
+      { id: 'q3-5', chapterId: 'ch3', q: 'مەودا (Range)ی نەخشەی f(x) = -x² + 7 بریتییە لە:', qLatex: 'f(x)=-x^2+7', options: ['[7, ∞)', '(-∞, 7]', '[0, 7]', 'ℝ'], correctIndex: 1, explanation: 'چونکە -x² ≤ 0، کەواتە -x² + 7 ≤ 7، واتا مەودا بریتییە لە (-∞, 7].', trapNote: 'هاوکۆلکەی x² سالبە، بۆیە چەماوەکە ڕووەو خوارەوە دەکرێتەوە.' },
+      { id: 'q4-1', chapterId: 'ch4', q: 'بەهای log₃(81) چەندە؟', qLatex: '\\log_3(81) = ?', options: ['3', '9', '4', '27'], correctIndex: 2, explanation: 'چونکە 3⁴ = 81، کەواتە log₃(81) = 4.', trapNote: '81 دابەشی 3 مەکە؛ پرسیارەکە ئەوەیە 3 بە توانی چەند دەبێتە 81.' },
+      { id: 'q4-2', chapterId: 'ch4', q: 'شیکاری هاوکێشەی 2^(x+1) = 16 بریتییە لە:', qLatex: '2^{x+1} = 16', options: ['x = 3', 'x = 4', 'x = 7', 'x = 2'], correctIndex: 0, explanation: '16 = 2⁴، کەواتە x + 1 = 4 ⟹ x = 3.', trapNote: 'بنچینەکان یەکسان بکە پێش یەکسانکردنی توانەکان.' },
+      { id: 'q4-3', chapterId: 'ch4', q: 'سادەکراوەی log(5) + log(20) چەندە؟', qLatex: '\\log(5)+\\log(20) = ?', options: ['log(25)', '2', '100', '10'], correctIndex: 1, explanation: 'log(5 × 20) = log₁₀(100) = 2.', trapNote: 'کۆکردنەوەی لۆگاریتم دەبێتە لێکدان.' },
+      { id: 'q4-4', chapterId: 'ch4', q: 'شیکاری ln(x - 2) = 0 چەندە؟', qLatex: '\\ln(x - 2) = 0', options: ['x = 2', 'x = 0', 'x = 3', 'x = e'], correctIndex: 2, explanation: 'x - 2 = e⁰ = 1 ⟹ x = 3.', trapNote: 'هەر ژمارەیەک بە توانی سفر دەکاتە 1 نەک 0.' },
+      { id: 'q4-5', chapterId: 'ch4', q: 'لێکەناری ستوونی نەخشەی f(x) = log₂(x - 4) کامەیە؟', qLatex: 'f(x)=\\log_2(x-4)', options: ['x = 4', 'y = 4', 'x = -4', 'y = 0'], correctIndex: 0, explanation: 'ناو لۆگاریتم لە x - 4 = 0 سفردەبێت، کەواتە لێکەناری ستوونی x = 4.', trapNote: 'لۆگاریتم لێکەناری ستوونی هەیە و تواندار لێکەناری ئاسۆیی هەیە.' },
+      { id: 'q5-1', chapterId: 'ch5', q: 'ئەگەر sin(θ) = 3/5 و θ لە چارەکی دووەمدا بێت، بەهای cos(θ) چەندە؟', qLatex: '\\sin\\theta=\\frac{3}{5},\\; \\text{II}', options: ['4/5', '-4/5', '-3/4', '3/4'], correctIndex: 1, explanation: 'cos²θ = 1 - 9/25 = 16/25. لە چارەکی دووەمدا cos سالبە، کەواتە -4/5.', trapNote: 'هەمیشە نیشانەی چارەکەکە بپشکنە.' },
+      { id: 'q5-2', chapterId: 'ch5', q: 'بەهای تەواوی sin(150°) چەندە؟', qLatex: '\\sin(150^\\circ) = ?', options: ['-1/2', '√3/2', '1/2', '-√3/2'], correctIndex: 2, explanation: '150° لە چارەکی دووەمدایە (sin موجەبە) و گۆشەی ئاماژە 30°، کەواتە sin(30°) = 1/2.', trapNote: 'sin لە چارەکی دووەمدا موجەبە.' },
+      { id: 'q5-3', chapterId: 'ch5', q: 'سادەکراوەی (1 - cos²θ) / sin(θ) بریتییە لە:', qLatex: '\\frac{1-\\cos^2\\theta}{\\sin\\theta}', options: ['cos(θ)', 'sin(θ)', 'tan(θ)', '1'], correctIndex: 1, explanation: '1 - cos²θ = sin²θ، کەواتە sin²θ / sinθ = sinθ.', trapNote: 'هاوئەنجامی فیساگۆرس: sin²θ + cos²θ = 1.' },
+      { id: 'q5-4', chapterId: 'ch5', q: 'گۆشەی 5π/6 بە پلە دەکاتە چەند؟', qLatex: '\\frac{5\\pi}{6} = ?^\\circ', options: ['120°', '135°', '150°', '210°'], correctIndex: 2, explanation: '(5 × 180°) / 6 = 5 × 30° = 150°.', trapNote: 'π ڕادیان یەکسانە بە 180°.' },
+      { id: 'q5-5', chapterId: 'ch5', q: 'لە بازنەی یەکەدا بەهای tan(45°) + sec(0°) چەندە؟', qLatex: '\\tan(45^\\circ)+\\sec(0^\\circ)', options: ['2', '1', '√2', '0'], correctIndex: 0, explanation: 'tan(45°) = 1 و sec(0°) = 1/cos(0°) = 1، کەواتە 1 + 1 = 2.', trapNote: 'sec(θ) = 1 / cos(θ) نەک 1 / sin(θ).' },
+      { id: 'q6-1', chapterId: 'ch6', q: 'چەق و نیوەتیرەی بازنەی (x - 2)² + (y + 5)² = 36 کامەیە؟', qLatex: '(x-2)^2+(y+5)^2=36', options: ['(2, -5), r = 6', '(-2, 5), r = 6', '(2, -5), r = 36', '(-2, -5), r = 6'], correctIndex: 0, explanation: 'h = 2, k = -5 و r = √36 = 6.', trapNote: 'لە هاوکێشەی بازنەدا لای ڕاست r² ـە نەک r.' },
+      { id: 'q6-2', chapterId: 'ch6', q: 'تیشکۆی بڕگەی هاوتای y² = 16x بریتییە لە:', qLatex: 'y^2 = 16x', options: ['(0, 4)', '(4, 0)', '(-4, 0)', '(16, 0)'], correctIndex: 1, explanation: '4p = 16 ⟹ p = 4، و بە ئاراستەی تەوەرەی x موجەب دەکرێتەوە، کەواتە تیشکۆ (4, 0).', trapNote: 'چونکە y دووجا کراوە، بڕگەکە ئاسۆییە.' },
+      { id: 'q6-3', chapterId: 'ch6', q: 'دووری نێوان دوو تیشکۆی بڕگەی ناتەواوی x²/100 + y²/64 = 1 چەندە؟', qLatex: '\\frac{x^2}{100}+\\frac{y^2}{64}=1', options: ['6', '8', '12', '10'], correctIndex: 2, explanation: 'c² = 100 - 64 = 36 ⟹ c = 6. دووری نێوان دوو تیشکۆ = 2c = 12.', trapNote: 'پرسیارەکە دووری نێوان هەردوو تیشکۆیە (2c).' },
+      { id: 'q6-4', chapterId: 'ch6', q: 'لە بڕگەی زیادی x²/9 - y²/16 = 1 دا، بەهای c چەندە؟', qLatex: '\\frac{x^2}{9}-\\frac{y^2}{16}=1', options: ['√7', '5', '7', '25'], correctIndex: 1, explanation: 'لە بڕگەی زیاددا c² = a² + b² = 9 + 16 = 25 ⟹ c = 5.', trapNote: 'جیاوازی نێوان ناتەواو (a²-b²) و زیاد (a²+b²) لەبیر مەکە.' },
+      { id: 'q6-5', chapterId: 'ch6', q: 'لێکەنارەکانی بڕگەی زیادی x²/9 - y²/4 = 1 بریتین لە:', qLatex: '\\frac{x^2}{9}-\\frac{y^2}{4}=1', options: ['y = ±(3/2)x', 'y = ±(2/3)x', 'y = ±(4/9)x', 'y = ±2x'], correctIndex: 1, explanation: 'a = 3, b = 2، لێکەناری ئاسۆیی y = ±(b/a)x = ±(2/3)x.', trapNote: 'لێژیی لێکەنارەکە b/a یە کاتێک x² موجەب بێت.' },
+      { id: 'q7-1', chapterId: 'ch7', q: 'ڕادەی دەیەمی پاشکۆی ژمێرەیی 3, 7, 11, ... چەندە؟', qLatex: 'a_1=3,\\; d=4,\\; a_{10}=?', options: ['43', '39', '40', '37'], correctIndex: 1, explanation: 'a₁₀ = 3 + (10 - 1)(4) = 3 + 36 = 39.', trapNote: 'لە فۆرمولدا (n - 1) بەکاردێت نەک n.' },
+      { id: 'q7-2', chapterId: 'ch7', q: 'سەرجەمی بێکۆتای زنجیرەی ئەندازەیی 12 + 4 + 4/3 + ... چەندە؟', qLatex: 'S_\\infty = ?', options: ['18', '16', '24', 'لێکدوورە'], correctIndex: 0, explanation: 'a₁ = 12, r = 4/12 = 1/3. S∞ = 12 / (1 - 1/3) = 18.', trapNote: 'دابەشکردن بەسەر 2/3 واتا لێکدان بە 3/2.' },
+      { id: 'q7-3', chapterId: 'ch7', q: 'بە چەند ڕێگا دەتوانرێت لیژنەیەکی ٣ کەسی لە ٦ خوێندکار هەڵبژێردرێت؟', qLatex: 'C(6, 3) = ?', options: ['120', '18', '20', '60'], correctIndex: 2, explanation: 'چونکە ڕیزبەندی گرنگ نییە: C(6,3) = (6 × 5 × 4) / (3 × 2 × 1) = 20.', trapNote: 'P(6,3) = 120 کاتێک بەکاردێت کە ڕیزبەندی گرنگ بێت.' },
+      { id: 'q7-4', chapterId: 'ch7', q: 'لە هاوێشتنی زارێکی شەشپاڵوودا، ئەگەری دەرچوونی ژمارەیەکی جووت چەندە؟', qLatex: 'P(\\text{جووت}) = ?', options: ['1/6', '1/3', '2/3', '1/2'], correctIndex: 3, explanation: 'ژمارە جووتەکان {2, 4, 6} ن (٣ ئەگەر لە ٦): 3/6 = 1/2.', trapNote: 'هەمیشە کەرتەکە سادە بکەرەوە.' },
+      { id: 'q7-5', chapterId: 'ch7', q: 'بەهای P(5, 2) چەندە؟', qLatex: 'P(5, 2) = ?', options: ['10', '20', '25', '60'], correctIndex: 1, explanation: 'P(5, 2) = 5! / 3! = 5 × 4 = 20.', trapNote: 'لە P دا دابەشی r! ناکرێت.' }
+    ];
+    window.MathApp.data = { glossary, chapters, questions };
+
+    /* 2. MATH KEYBOARD & NORMALIZER */
+    const UNSUPPORTED_EVAL_REGEX = /[∪∩ℝ±≤≥≠∞{}]/;
+    function replaceAbsPipes(expr) {
+      let s = expr, guard = 0;
+      while (s.includes('|') && guard < 20) {
+        guard++;
+        const first = s.indexOf('|');
+        let close = -1, depth = 0;
+        for (let i = first + 1; i < s.length; i++) {
+          const ch = s[i];
+          if (ch === '(') depth++;
+          else if (ch === ')') depth = Math.max(0, depth - 1);
+          else if (ch === '|' && depth === 0) {
+            const prev = s[i - 1];
+            const isOpening = i > first + 1 && /[+\-*/^(,=]/.test(prev) && s.indexOf('|', i + 1) !== -1;
+            if (!isOpening) { close = i; break; }
+          }
+        }
+        if (close === -1) { close = s.lastIndexOf('|'); if (close === first) break; }
+        s = s.slice(0, first) + 'abs(' + s.slice(first + 1, close) + ')' + s.slice(close + 1);
+      }
+      return s;
+    }
+
+    function normalizeMathInput(expr, options = { allowThetaAsX: false }) {
+      if (typeof expr !== 'string') return '';
+      let s = expr.trim();
+      if (!s) return '';
+      s = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-')
+        .replace(/√\(/g, 'sqrt(').replace(/∛\(/g, 'cbrt(').replace(/π/g, 'pi')
+        .replace(/sin⁻¹/g, 'asin').replace(/cos⁻¹/g, 'acos').replace(/tan⁻¹/g, 'atan')
+        .replace(/°/g, '*pi/180');
+      if (options && options.allowThetaAsX === true) s = s.replace(/θ/g, 'x');
+      if (s.includes('|')) s = replaceAbsPipes(s);
+      s = s.replace(/\bln\s*\(/g, '__LN__(').replace(/\blog\s*\(/g, 'log10(').replace(/__LN__\(/g, 'log(');
+      s = s.replace(/\^\s*-\s*(\d+(?:\.\d+)?|[a-zA-Z]+(?:\([^)]*\))?)/g, '^(-$1)');
+
+      const funcs = ['asin', 'acos', 'atan', 'sqrt', 'cbrt', 'log10', 'log', 'abs', 'sin', 'cos', 'tan', 'csc', 'sec', 'cot', 'exp', 'pi'];
+      const tokenMap = [];
+      s = s.replace(new RegExp('(?<![a-zA-Z])(' + funcs.join('|') + ')(?![a-zA-Z0-9])', 'g'), (m) => {
+        const idx = tokenMap.length; tokenMap.push(m); return `\uE000${idx}\uE001`;
+      });
+      s = s.replace(/(\d)(?=[a-zA-Z(\uE000])/g, '$1*');
+      s = s.replace(/\)(?=[0-9a-zA-Z(\uE000])/g, ')*');
+      s = s.replace(/([a-zA-Z])(?=[a-zA-Z(\uE000])/g, '$1*');
+      s = s.replace(/(\uE001)(?=[a-zA-Z0-9(\uE000])/g, (m, p1, offset, str) => {
+        // Do not insert * between a function token and its own '('
+        const idxMatch = str.slice(0, offset).match(/\uE000(\d+)$/);
+        const tok = idxMatch ? tokenMap[Number(idxMatch[1])] : '';
+        const nextCh = str[offset + 1];
+        if (nextCh === '(' && tok !== 'pi') return p1;
+        return p1 + '*';
+      });
+      return s.replace(/\uE000(\d+)\uE001/g, (_, idx) => tokenMap[Number(idx)]);
+    }
+
+    function hasUnsupportedEvalSymbols(expr) { return UNSUPPORTED_EVAL_REGEX.test(expr || ''); }
+    function replaceFnParensWithBraces(str, fnPattern, latexPrefix) {
+      let res = str;
+      let idx;
+      let guard = 0;
+      while ((idx = res.search(fnPattern)) !== -1 && guard < 20) {
+        guard++;
+        const match = res.slice(idx).match(fnPattern);
+        const openIdx = idx + match[0].length - 1;
+        let depth = 1, i = openIdx + 1;
+        while (i < res.length && depth > 0) {
+          if (res[i] === '(') depth++;
+          else if (res[i] === ')') depth--;
+          i++;
+        }
+        if (depth === 0) {
+          const inner = res.slice(openIdx + 1, i - 1);
+          res = res.slice(0, idx) + latexPrefix + inner + '}' + res.slice(i);
+        } else {
+          res = res.slice(0, idx) + latexPrefix + res.slice(openIdx + 1);
+          break;
+        }
+      }
+      return res;
+    }
+
+    function toLatexPreview(expr) {
+      if (!expr) return '';
+      let s = expr;
+      s = replaceFnParensWithBraces(s, /(?:sqrt|√)\(/, '\\sqrt{');
+      s = replaceFnParensWithBraces(s, /(?:cbrt|∛)\(/, '\\sqrt[3]{');
+      return s.replace(/\*/g, ' \\cdot ').replace(/π/g, '\\pi ')
+        .replace(/θ/g, '\\theta ').replace(/≤/g, '\\le ').replace(/≥/g, '\\ge ').replace(/≠/g, '\\neq ')
+        .replace(/∞/g, '\\infty ').replace(/∪/g, '\\cup ').replace(/∩/g, '\\cap ').replace(/ℝ/g, '\\mathbb{R}');
+    }
+
+    /* Pure-JS Recursive-Descent Math Evaluator (zero-CDN fallback) */
+    function evalPureMath(normExpr, vars = {}, angleMode = 'RAD') {
+      const toRad = angleMode === 'DEG' ? (v) => v * Math.PI / 180 : (v) => v;
+      const fromRad = angleMode === 'DEG' ? (v) => v * 180 / Math.PI : (v) => v;
+      const FUNCS = {
+        sin: (x) => Math.sin(toRad(x)),
+        cos: (x) => Math.cos(toRad(x)),
+        tan: (x) => Math.tan(toRad(x)),
+        csc: (x) => 1 / Math.sin(toRad(x)),
+        sec: (x) => 1 / Math.cos(toRad(x)),
+        cot: (x) => 1 / Math.tan(toRad(x)),
+        asin: (x) => fromRad(Math.asin(x)),
+        acos: (x) => fromRad(Math.acos(x)),
+        atan: (x) => fromRad(Math.atan(x)),
+        sqrt: Math.sqrt,
+        cbrt: Math.cbrt,
+        abs: Math.abs,
+        log10: Math.log10,
+        log: Math.log,
+        exp: Math.exp
+      };
+      const tokens = [];
+      let i = 0;
+      while (i < normExpr.length) {
+        const ch = normExpr[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (/[0-9.]/.test(ch)) {
+          let num = '';
+          while (i < normExpr.length && /[0-9.]/.test(normExpr[i])) num += normExpr[i++];
+          tokens.push({ t: 'num', v: parseFloat(num) });
+          continue;
+        }
+        if (/[a-zA-Z_]/.test(ch)) {
+          let id = '';
+          while (i < normExpr.length && /[a-zA-Z0-9_]/.test(normExpr[i])) id += normExpr[i++];
+          tokens.push({ t: 'id', v: id });
+          continue;
+        }
+        if ('+-*/^(),'.includes(ch)) {
+          tokens.push({ t: 'op', v: ch });
+          i++;
+          continue;
+        }
+        throw new Error('Bad char: ' + ch);
+      }
+      let pos = 0;
+      const peek = () => tokens[pos];
+      const next = () => tokens[pos++];
+      function parseExpr() {
+        let left = parseTerm();
+        while (peek() && (peek().v === '+' || peek().v === '-')) {
+          const op = next().v;
+          const right = parseTerm();
+          left = op === '+' ? left + right : left - right;
+        }
+        return left;
+      }
+      function parseTerm() {
+        let left = parsePower();
+        while (peek() && (peek().v === '*' || peek().v === '/')) {
+          const op = next().v;
+          const right = parsePower();
+          left = op === '*' ? left * right : left / right;
+        }
+        return left;
+      }
+      function parsePower() {
+        let base = parseUnary();
+        if (peek() && peek().v === '^') {
+          next();
+          const exp = parsePower();
+          return Math.pow(base, exp);
+        }
+        return base;
+      }
+      function parseUnary() {
+        if (peek() && peek().v === '-') { next(); return -parseUnary(); }
+        if (peek() && peek().v === '+') { next(); return parseUnary(); }
+        return parsePrimary();
+      }
+      function parsePrimary() {
+        const tk = peek();
+        if (!tk) throw new Error('Unexpected end');
+        if (tk.t === 'num') { next(); return tk.v; }
+        if (tk.v === '(') {
+          next();
+          const val = parseExpr();
+          if (!peek() || peek().v !== ')') throw new Error('Missing )');
+          next();
+          return val;
+        }
+        if (tk.t === 'id') {
+          next();
+          if (peek() && peek().v === '(') {
+            next();
+            const arg = parseExpr();
+            if (!peek() || peek().v !== ')') throw new Error('Missing )');
+            next();
+            if (!FUNCS[tk.v]) throw new Error('Unknown fn: ' + tk.v);
+            return FUNCS[tk.v](arg);
+          }
+          if (tk.v === 'pi') return Math.PI;
+          if (tk.v === 'e') return Math.E;
+          if (tk.v in vars) return vars[tk.v];
+          throw new Error('Unknown var: ' + tk.v);
+        }
+        throw new Error('Unexpected token');
+      }
+      const out = parseExpr();
+      if (pos < tokens.length) throw new Error('Trailing tokens');
+      return out;
+    }
+
+    const KB_TABS = [
+      { id: 'basic', label: 'سەرەکی و جەبر', keys: [
+        { label: '7', insert: '7' }, { label: '8', insert: '8' }, { label: '9', insert: '9' }, { label: '÷', insert: '÷' }, { label: '(', insert: '(' }, { label: ')', insert: ')' },
+        { label: '4', insert: '4' }, { label: '5', insert: '5' }, { label: '6', insert: '6' }, { label: '×', insert: '×' }, { label: 'x', insert: 'x' }, { label: 'y', insert: 'y' },
+        { label: '1', insert: '1' }, { label: '2', insert: '2' }, { label: '3', insert: '3' }, { label: '−', insert: '-' }, { label: 'x²', insert: '^2' }, { label: 'x^y', insert: '^' },
+        { label: '0', insert: '0' }, { label: '.', insert: '.' }, { label: '=', insert: '=' }, { label: '+', insert: '+' }, { label: '√()', insert: '√()', offset: -1 }, { label: 'a/b', insert: '()/()', offset: -4 },
+        { label: '|x|', insert: '||', offset: -1 }, { label: '±', insert: '±' }, { label: 'i', insert: 'i' }
+      ]},
+      { id: 'trig', label: 'سێگۆشەزانی و لۆگاریتم', keys: [
+        { label: 'sin', insert: 'sin()', offset: -1 }, { label: 'cos', insert: 'cos()', offset: -1 }, { label: 'tan', insert: 'tan()', offset: -1 },
+        { label: 'csc', insert: 'csc()', offset: -1 }, { label: 'sec', insert: 'sec()', offset: -1 }, { label: 'cot', insert: 'cot()', offset: -1 },
+        { label: 'sin⁻¹', insert: 'sin⁻¹()', offset: -1 }, { label: 'cos⁻¹', insert: 'cos⁻¹()', offset: -1 }, { label: 'tan⁻¹', insert: 'tan⁻¹()', offset: -1 },
+        { label: 'log', insert: 'log()', offset: -1 }, { label: 'ln', insert: 'ln()', offset: -1 }, { label: 'e^x', insert: 'e^()', offset: -1 },
+        { label: '∛()', insert: '∛()', offset: -1 }, { label: 'π', insert: 'π' }, { label: 'θ', insert: 'θ' }, { label: '°', insert: '°' }
+      ]},
+      { id: 'sets', label: 'لاسەنگە و کۆمەڵە', keys: [
+        { label: '≤', insert: '≤' }, { label: '≥', insert: '≥' }, { label: '≠', insert: '≠' },
+        { label: '<', insert: '<' }, { label: '>', insert: '>' }, { label: '∞', insert: '∞' },
+        { label: '-∞', insert: '-∞' }, { label: '∪', insert: '∪' }, { label: '∩', insert: '∩' },
+        { label: '[', insert: '[' }, { label: ']', insert: ']' }, { label: '{', insert: '{' },
+        { label: '}', insert: '}' }, { label: ',', insert: ',' }, { label: 'ℝ', insert: 'ℝ' }
+      ]}
+    ];
+
+    let activeInput = null, activeKbTab = 'basic', useSysKb = false;
+    function renderKeyboard() {
+      const el = document.getElementById('math-keyboard');
+      if (!el) return;
+      const tabObj = KB_TABS.find((t) => t.id === activeKbTab) || KB_TABS[0];
+      el.innerHTML = `
+        <div class="kb-header">
+          <div class="kb-tabs">${KB_TABS.map((t) => `<button type="button" class="kb-tab ${t.id === activeKbTab ? 'active' : ''}" data-kb-tab="${t.id}">${t.label}</button>`).join('')}</div>
+          <div class="kb-controls">
+            <button type="button" class="btn-ghost btn-sm" data-kb-act="left">◀</button>
+            <button type="button" class="btn-ghost btn-sm" data-kb-act="right">▶</button>
+            <button type="button" class="btn-ghost btn-sm" data-kb-act="back">⌫</button>
+            <button type="button" class="btn-ghost btn-sm" data-kb-act="clear">AC</button>
+            <button type="button" class="btn-ghost btn-sm" data-kb-act="sys">${useSysKb ? 'کیبۆردی بیرکاری' : 'کیبۆردی سیستەم'}</button>
+            <button type="button" class="btn-ghost btn-sm" data-kb-act="hide">شاردنەوە</button>
+          </div>
+        </div>
+        <div class="kb-grid" dir="ltr">${tabObj.keys.map((k, idx) => `<button type="button" class="kb-key" data-kb-key="${idx}">${k.label}</button>`).join('')}</div>
+      `;
+    }
+
+    function insertKbText(text, offset = 0) {
+      if (!activeInput) return;
+      const start = activeInput.selectionStart ?? activeInput.value.length;
+      const end = activeInput.selectionEnd ?? activeInput.value.length;
+      activeInput.value = activeInput.value.slice(0, start) + text + activeInput.value.slice(end);
+      const pos = start + text.length + offset;
+      activeInput.focus();
+      activeInput.setSelectionRange(pos, pos);
+      activeInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function showKb(inp) {
+      if (inp) { activeInput = inp; activeInput.setAttribute('inputmode', useSysKb ? 'text' : 'none'); }
+      const kb = document.getElementById('math-keyboard');
+      if (kb) { kb.hidden = false; renderKeyboard(); }
+      document.querySelectorAll('.window-body').forEach((b) => b.classList.add('keyboard-open'));
+    }
+
+    function hideKb() {
+      const kb = document.getElementById('math-keyboard');
+      if (kb) kb.hidden = true;
+      document.querySelectorAll('.window-body').forEach((b) => b.classList.remove('keyboard-open'));
+    }
+
+    /* 3. 3D SCENE */
+    let renderer = null, scene = null, camera = null, rafId = null, scenePaused = false, sceneDark = false;
+    let ptrX = 0, ptrY = 0, lastT = 0, lowFps = 0, dustPts = null, centerGrp = null, outRing = null, inRing = null, shardMat = null, edgeMat = null;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function initScene(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || !window.THREE) return;
+      try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' }); }
+      catch (_) { canvas.style.display = 'none'; return; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(sceneDark ? 0x0b111a : 0xeef2f6, 0.045);
+      camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0.4, 9.5);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const dl = new THREE.DirectionalLight(0xbae6fd, 1.1); dl.position.set(5, 7, 6); scene.add(dl);
+      centerGrp = new THREE.Group(); scene.add(centerGrp);
+      centerGrp.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.45, 0)), new THREE.LineBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.6 })));
+      outRing = new THREE.Mesh(new THREE.RingGeometry(2.55, 2.66, 36, 1, 0, Math.PI * 1.75), new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.45 }));
+      outRing.rotation.x = 0.55; scene.add(outRing);
+      inRing = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.RingGeometry(2.1, 2.16, 24)), new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.5 }));
+      inRing.rotation.x = -0.45; scene.add(inRing);
+      shardMat = new THREE.MeshStandardMaterial({ color: 0xdce3ea, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.45, flatShading: true });
+      edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 });
+      const sGeo = new THREE.OctahedronGeometry(0.45, 0), sEdges = new THREE.EdgesGeometry(sGeo);
+      for (let i = 0; i < 8; i++) {
+        const s = new THREE.Mesh(sGeo, shardMat); s.add(new THREE.LineSegments(sEdges, edgeMat));
+        const a = (i / 8) * Math.PI * 2, r = 3.1 + (i % 2) * 0.7;
+        s.position.set(Math.cos(a) * r, Math.sin(a * 1.5) * 1.1, Math.sin(a) * r * 0.5);
+        s.scale.set(0.65 + (i % 3) * 0.25, 1.25, 0.65); s.userData = { phase: i, r };
+        centerGrp.add(s);
+      }
+      const pos = new Float32Array(270);
+      for (let i = 0; i < 270; i++) pos[i] = (Math.random() - 0.5) * 14;
+      const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      dustPts = new THREE.Points(dGeo, new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.055, transparent: true, opacity: 0.6 }));
+      scene.add(dustPts);
+      window.addEventListener('resize', () => {
+        if (!renderer) return;
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (reducedMotion) return;
+        ptrX = (e.clientX / window.innerWidth - 0.5) * 0.45;
+        ptrY = (e.clientY / window.innerHeight - 0.5) * 0.35;
+      }, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pauseScene();
+        else if (!document.querySelector('.app-window:not([hidden])')) resumeScene();
+      });
+      lastT = performance.now();
+      tickScene(lastT);
+    }
+
+    function tickScene(now) {
+      if (scenePaused || !renderer) return;
+      rafId = requestAnimationFrame(tickScene);
+      const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+      if (dt > 0 && 1 / dt < 28) { lowFps++; if (lowFps > 18 && dustPts) dustPts.visible = false; } else lowFps = 0;
+      const m = reducedMotion ? 0.05 : 1, t = now * 0.001;
+      if (centerGrp) {
+        centerGrp.rotation.y += dt * 0.18 * m;
+        centerGrp.rotation.x += ((ptrY * 0.4) - centerGrp.rotation.x) * 0.04;
+        centerGrp.position.y = Math.sin(t * 0.9) * 0.12 * m;
+      }
+      if (outRing) outRing.rotation.z += dt * 0.22 * m;
+      if (inRing) inRing.rotation.z -= dt * 0.3 * m;
+      camera.position.x += (ptrX - camera.position.x) * 0.04;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    }
+    function pauseScene() { scenePaused = true; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+    function resumeScene() { if (!renderer || document.hidden || !scenePaused) return; scenePaused = false; lastT = performance.now(); tickScene(lastT); }
+
+    /* 4. GRAPHER */
+    const G_COLORS = ['#0F4C81', '#B91C1C', '#0F766E', '#7C3AED', '#D97706'];
+    const gState = { fns: [{ id: 1, expr: 'x^2 - 4', color: G_COLORS[0], visible: true }, { id: 2, expr: '2x - 1', color: G_COLORS[1], visible: true }], nextId: 3, cx: 0, cy: 0, scale: 40, hover: null, drag: false, last: null };
+
+    function compileGraphFn(raw) {
+      if (hasUnsupportedEvalSymbols(raw)) return null;
+      const s = (raw || '').trim(); if (!s) return null;
+      const evalExpr = (norm, vars) => {
+        if (window.math) return Number(window.math.evaluate(norm, vars));
+        return evalPureMath(norm, vars, 'RAD');
+      };
+      if (s.includes('=')) {
+        const p = s.split('='); if (p.length !== 2) return null;
+        if (p[0].trim().toLowerCase() === 'y') {
+          const norm = normalizeMathInput(p[1], { allowThetaAsX: true });
+          try { evalExpr(norm, { x: 1 }); return { type: 'explicit', fn: (x) => evalExpr(norm, { x }) }; } catch (_) { return null; }
+        }
+        const norm = `(${normalizeMathInput(p[0], { allowThetaAsX: true })})-(${normalizeMathInput(p[1], { allowThetaAsX: true })})`;
+        try { evalExpr(norm, { x: 1, y: 1 }); return { type: 'implicit', fn: (x, y) => evalExpr(norm, { x, y }) }; } catch (_) { return null; }
+      }
+      const norm = normalizeMathInput(s, { allowThetaAsX: true });
+      try { evalExpr(norm, { x: 1 }); return { type: 'explicit', fn: (x) => evalExpr(norm, { x }) }; } catch (_) { return null; }
+    }
+
+    function renderGraphCanvas() {
+      const canvas = document.getElementById('graph-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.floor(rect.width)), h = Math.max(300, Math.floor(rect.height));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      const ctx = canvas.getContext('2d');
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.fillStyle = isDark ? '#0F172A' : '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+
+      const w2s = (wx, wy) => ({ sx: w / 2 + (wx - gState.cx) * gState.scale, sy: h / 2 - (wy - gState.cy) * gState.scale });
+      const s2w = (sx, sy) => ({ wx: gState.cx + (sx - w / 2) / gState.scale, wy: gState.cy - (sy - h / 2) / gState.scale });
+
+      const stepTarget = 64 / gState.scale, mag = Math.pow(10, Math.floor(Math.log10(stepTarget))), norm = stepTarget / mag;
+      const step = norm > 5 ? 10 * mag : norm > 2 ? 5 * mag : norm > 1 ? 2 * mag : mag;
+      const tl = s2w(0, 0), br = s2w(w, h);
+      ctx.lineWidth = 1; ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.08)';
+      ctx.fillStyle = isDark ? '#94A3B8' : '#475569'; ctx.font = '11px monospace'; ctx.direction = 'ltr';
+      for (let x = Math.floor(tl.wx / step) * step; x <= br.wx; x += step) {
+        const { sx } = w2s(x, 0); ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, h); ctx.stroke();
+        if (Math.abs(x) > step * 0.01) ctx.fillText(Number(x.toFixed(2)).toString(), sx + 3, Math.min(Math.max(w2s(0, 0).sy + 13, 14), h - 6));
+      }
+      for (let y = Math.floor(br.wy / step) * step; y <= tl.wy; y += step) {
+        const { sy } = w2s(0, y); ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(w, sy); ctx.stroke();
+        if (Math.abs(y) > step * 0.01) ctx.fillText(Number(y.toFixed(2)).toString(), Math.min(Math.max(w2s(0, 0).sx + 4, 4), w - 30), sy - 4);
+      }
+      const orig = w2s(0, 0);
+      ctx.strokeStyle = isDark ? 'rgba(226,232,240,0.45)' : 'rgba(15,23,42,0.4)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, orig.sy); ctx.lineTo(w, orig.sy); ctx.moveTo(orig.sx, 0); ctx.lineTo(orig.sx, h); ctx.stroke();
+
+      let hasErr = false;
+      const compiled = gState.fns.map((f) => {
+        if (!f.visible || !f.expr.trim()) return { f, c: null };
+        const c = compileGraphFn(f.expr); if (!c) hasErr = true; return { f, c };
+      });
+
+      compiled.forEach(({ f, c }) => {
+        if (!c) return;
+        ctx.strokeStyle = f.color; ctx.lineWidth = 2.2; ctx.beginPath();
+        if (c.type === 'explicit') {
+          let pen = false, prevY = null;
+          for (let sx = 0; sx <= w; sx += 1.5) {
+            const { wx } = s2w(sx, 0); let wy;
+            try { wy = c.fn(wx); } catch (_) { pen = false; prevY = null; continue; }
+            if (!Number.isFinite(wy) || Math.abs(wy) > 1e6) { pen = false; prevY = null; continue; }
+            const { sy } = w2s(wx, wy);
+            if (prevY !== null && Math.abs(sy - prevY) > h * 0.65) pen = false;
+            if (!pen) { ctx.moveTo(sx, sy); pen = true; } else ctx.lineTo(sx, sy);
+            prevY = sy;
+          }
+        } else {
+          const cell = (window.innerWidth < 768 || gState.drag) ? 14 : 9, cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
+          const grid = new Float32Array((cols + 1) * (rows + 1));
+          for (let r = 0; r <= rows; r++) for (let col = 0; col <= cols; col++) {
+            const { wx, wy } = s2w(col * cell, r * cell);
+            let v = NaN; try { v = c.fn(wx, wy); } catch (_) {}
+            grid[r * (cols + 1) + col] = Number.isFinite(v) ? v : NaN;
+          }
+          const itp = (a, b) => Math.abs(b - a) < 1e-12 ? 0.5 : -a / (b - a);
+          for (let r = 0; r < rows; r++) for (let col = 0; col < cols; col++) {
+            const i = r * (cols + 1) + col, v0 = grid[i], v1 = grid[i + 1], v2 = grid[i + cols + 2], v3 = grid[i + cols + 1];
+            if ([v0, v1, v2, v3].some((v) => !Number.isFinite(v))) continue;
+            const pts = [], x0 = col * cell, y0 = r * cell;
+            if ((v0 > 0) !== (v1 > 0)) pts.push([x0 + itp(v0, v1) * cell, y0]);
+            if ((v1 > 0) !== (v2 > 0)) pts.push([x0 + cell, y0 + itp(v1, v2) * cell]);
+            if ((v2 > 0) !== (v3 > 0)) pts.push([x0 + (1 - itp(v2, v3)) * cell, y0 + cell]);
+            if ((v3 > 0) !== (v0 > 0)) pts.push([x0, y0 + (1 - itp(v3, v0)) * cell]);
+            if (pts.length >= 2) { ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); }
+          }
+        }
+        ctx.stroke();
+      });
+
+      const errBox = document.getElementById('graph-err-box');
+      if (errBox) errBox.hidden = !hasErr;
+      analyzeGraphCurves(compiled, w, h);
+    }
+
+    function analyzeGraphCurves(compiled, w, h) {
+      const infoEl = document.getElementById('graph-analysis');
+      if (!infoEl) return;
+      const explicit = compiled.filter((item) => item.c && item.c.type === 'explicit');
+      if (!explicit.length) {
+        infoEl.innerHTML = '<span style="color:var(--text-muted);font-size:0.85rem;">بۆ بینینی بوار، مەودا و خاڵی بڕین، نەخشەیەکی <span dir="ltr" class="math-inline">y = f(x)</span> بنووسە.</span>';
+        return;
+      }
+      const fn = explicit[0].c.fn;
+      const lines = [];
+
+      // Sample fine grid around [-50, 50] + visible range for domain & range
+      const tlx = gState.cx - (w / 2) / gState.scale;
+      const brx = gState.cx + (w / 2) / gState.scale;
+      const lo = Math.min(-40, tlx), hi = Math.max(40, brx);
+      const N = 800;
+      const step = (hi - lo) / N;
+      let minY = Infinity, maxY = -Infinity, validCount = 0;
+      let firstValidX = null, lastValidX = null;
+      const asymXs = [];
+      let prevY = null;
+
+      for (let i = 0; i <= N; i++) {
+        const x = lo + i * step;
+        let y;
+        try { y = fn(x); } catch (_) { y = NaN; }
+        if (Number.isFinite(y) && Math.abs(y) < 1e7) {
+          validCount++;
+          if (firstValidX === null) firstValidX = x;
+          lastValidX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+          if (prevY !== null && Math.abs(y - prevY) > 80 && y * prevY < 0) {
+            asymXs.push(Number((x - step / 2).toFixed(1)));
+          }
+          prevY = y;
+        } else {
+          prevY = null;
+        }
+      }
+
+      if (validCount > 0) {
+        // Domain estimate
+        let domainStr = '(-∞, +∞)';
+        if (firstValidX > lo + step * 3 && lastValidX >= hi - step * 3) {
+          domainStr = `[${Number(firstValidX.toFixed(1))}, +∞)`;
+        } else if (lastValidX < hi - step * 3 && firstValidX <= lo + step * 3) {
+          domainStr = `(-∞, ${Number(lastValidX.toFixed(1))}]`;
+        } else if (asymXs.length) {
+          domainStr = `ℝ \\ {${asymXs.slice(0, 3).join(', ')}}`;
+        }
+        lines.push(`<strong>بوار:</strong> <span dir="ltr" class="math-inline">${domainStr}</span>`);
+
+        // Check tail behavior for Range
+        const safeEval = (x) => { try { const v = fn(x); return Number.isFinite(v) ? v : NaN; } catch (_) { return NaN; } };
+        const yNegFar = safeEval(-1000), yPosFar = safeEval(1000);
+        const yNegMid = safeEval(-200), yPosMid = safeEval(200);
+        const goesPosInf = (Number.isFinite(yPosFar) && Number.isFinite(yPosMid) && yPosFar > maxY + 20 && yPosFar > yPosMid + 10) ||
+                           (Number.isFinite(yNegFar) && Number.isFinite(yNegMid) && yNegFar > maxY + 20 && yNegFar > yNegMid + 10);
+        const goesNegInf = (Number.isFinite(yPosFar) && Number.isFinite(yPosMid) && yPosFar < minY - 20 && yPosFar < yPosMid - 10) ||
+                           (Number.isFinite(yNegFar) && Number.isFinite(yNegMid) && yNegFar < minY - 20 && yNegFar < yNegMid - 10);
+
+        let rangeStr;
+        if (Math.abs(maxY - minY) < 1e-6) {
+          rangeStr = `{${Number(minY.toFixed(2))}}`;
+        } else {
+          const lowStr = (goesNegInf || asymXs.length) ? '(-∞' : `[${Number(minY.toFixed(2))}`;
+          const highStr = (goesPosInf || asymXs.length) ? '+∞)' : `${Number(maxY.toFixed(2))}]`;
+          rangeStr = `${lowStr}, ${highStr}`;
+        }
+        lines.push(`<strong>مەودا:</strong> <span dir="ltr" class="math-inline">${rangeStr}</span>`);
+      }
+
+      // y-intercept
+      try {
+        const y0 = fn(0);
+        if (Number.isFinite(y0)) {
+          lines.push(`<strong>خاڵی بڕینی y:</strong> <span dir="ltr" class="math-inline">(0, ${Number(y0.toFixed(2))})</span>`);
+        }
+      } catch (_) {}
+
+      // x-intercepts in visible window
+      const xRoots = [];
+      const vSamples = 260, vdx = (brx - tlx) / vSamples;
+      let px = tlx, py = (() => { try { return fn(px); } catch (_) { return NaN; } })();
+      for (let i = 1; i <= vSamples; i++) {
+        const x = tlx + i * vdx;
+        let y; try { y = fn(x); } catch (_) { y = NaN; }
+        if (Number.isFinite(py) && Number.isFinite(y) && py * y <= 0 && Math.abs(y - py) < 50) {
+          const r = px - py * (x - px) / ((y - py) || 1e-9);
+          if (xRoots.length < 4 && (xRoots.length === 0 || Math.abs(r - xRoots[xRoots.length - 1]) > vdx * 2)) {
+            xRoots.push(Number(r.toFixed(2)));
+          }
+        }
+        px = x; py = y;
+      }
+      if (xRoots.length) {
+        lines.push(`<strong>خاڵی بڕینی x:</strong> <span dir="ltr" class="math-inline">${xRoots.map((r) => `(${r}, 0)`).join(', ')}</span>`);
+      }
+
+      // Intersections between first 2 explicit functions
+      if (explicit.length >= 2) {
+        const f2 = explicit[1].c.fn, hits = [];
+        let ix = tlx, idiff = (() => { try { return fn(ix) - f2(ix); } catch (_) { return NaN; } })();
+        for (let i = 1; i <= vSamples; i++) {
+          const x = tlx + i * vdx;
+          let d; try { d = fn(x) - f2(x); } catch (_) { d = NaN; }
+          if (Number.isFinite(idiff) && Number.isFinite(d) && idiff * d <= 0 && Math.abs(d - idiff) < 50) {
+            const rx = ix - idiff * (x - ix) / ((d - idiff) || 1e-9);
+            const ry = fn(rx);
+            if (Number.isFinite(ry) && hits.length < 4) hits.push(`(${Number(rx.toFixed(2))}, ${Number(ry.toFixed(2))})`);
+          }
+          ix = x; idiff = d;
+        }
+        if (hits.length) {
+          lines.push(`<strong>خاڵی یەکتربڕین:</strong> <span dir="ltr" class="math-inline">${hits.join(', ')}</span>`);
+        }
+      }
+
+      infoEl.innerHTML = lines.map((l) => `<div style="font-size:0.86rem;">${l}</div>`).join('');
+    }
+
+
+    function initGrapher() {
+      const body = document.getElementById('grapher-body');
+      body.innerHTML = `
+        <div class="preset-row">
+          <span class="field-label">نموونەی ئامادە:</span>
+          <button type="button" class="preset-chip" data-gpreset="x^2 - 4|2x - 1">دوو هاوکێشە</button>
+          <button type="button" class="preset-chip" data-gpreset="1 / (x - 2)">نەخشەی ڕێژەیی (لێکەنار)</button>
+          <button type="button" class="preset-chip" data-gpreset="x^2 + y^2 = 16|x^2/25 + y^2/9 = 1">بازنە و بڕگەی ناتەواو</button>
+          <button type="button" class="preset-chip" data-gpreset="2sin(x)">سێگۆشەزانی</button>
+        </div>
+        <div class="grapher-layout">
+          <div class="card">
+            <div id="graph-fn-list"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="btn-outline btn-sm" id="add-fn-btn">+ زیادکردنی نەخشە</button>
+              <button type="button" class="btn-ghost btn-sm" id="reset-graph-btn">ڕێکخستنەوەی بینین</button>
+              <button type="button" class="btn-primary btn-sm" id="export-png-btn">داگرتنی وێنە (PNG)</button>
+            </div>
+            <div id="graph-err-box" class="msg-error" style="margin-top:10px;" hidden>تکایە هاوکێشەکە بە دروستی بنووسە</div>
+            <div id="graph-analysis" class="step-box"></div>
+          </div>
+          <div class="graph-canvas-wrap">
+            <canvas id="graph-canvas" dir="ltr"></canvas>
+            <div id="graph-readout" class="graph-hud-readout" dir="ltr">x: 0.00, y: 0.00</div>
+          </div>
+        </div>
+      `;
+      const drawList = () => {
+        document.getElementById('graph-fn-list').innerHTML = gState.fns.map((f) => `
+          <div class="fn-row">
+            <span class="fn-color-dot" style="background:${f.color};"></span>
+            <input type="text" class="input-control input-ltr" data-math-input data-fn-id="${f.id}" value="${f.expr.replace(/"/g, '&quot;')}">
+            <button type="button" class="btn-ghost btn-sm" data-fn-toggle="${f.id}">${f.visible ? '👁' : '🚫'}</button>
+            ${gState.fns.length > 1 ? `<button type="button" class="btn-ghost btn-sm" data-fn-del="${f.id}">×</button>` : ''}
+          </div>
+        `).join('');
+      };
+      drawList();
+      body.addEventListener('input', (e) => {
+        const inp = e.target.closest('[data-fn-id]');
+        if (!inp) return;
+        const f = gState.fns.find((x) => x.id === Number(inp.dataset.fnId));
+        if (f) { f.expr = inp.value; renderGraphCanvas(); }
+      });
+      body.addEventListener('click', (e) => {
+        const gp = e.target.closest('[data-gpreset]');
+        if (gp) { gState.fns = gp.dataset.gpreset.split('|').map((ex, i) => ({ id: gState.nextId++, expr: ex, color: G_COLORS[i % G_COLORS.length], visible: true })); drawList(); renderGraphCanvas(); return; }
+        const tg = e.target.closest('[data-fn-toggle]');
+        if (tg) { const f = gState.fns.find((x) => x.id === Number(tg.dataset.fnToggle)); if (f) { f.visible = !f.visible; drawList(); renderGraphCanvas(); } return; }
+        const dl = e.target.closest('[data-fn-del]');
+        if (dl) { gState.fns = gState.fns.filter((x) => x.id !== Number(dl.dataset.fnDel)); drawList(); renderGraphCanvas(); return; }
+        if (e.target.id === 'add-fn-btn') { gState.fns.push({ id: gState.nextId++, expr: '', color: G_COLORS[gState.fns.length % G_COLORS.length], visible: true }); drawList(); return; }
+        if (e.target.id === 'reset-graph-btn') { gState.cx = 0; gState.cy = 0; gState.scale = 40; renderGraphCanvas(); return; }
+        if (e.target.id === 'export-png-btn') {
+          const a = document.createElement('a'); a.download = 'kurdistan-math11-graph.png';
+          a.href = document.getElementById('graph-canvas').toDataURL('image/png'); a.click();
+        }
+      });
+      const cv = document.getElementById('graph-canvas');
+      cv.addEventListener('wheel', (e) => { e.preventDefault(); gState.scale = Math.min(Math.max(gState.scale * (e.deltaY < 0 ? 1.12 : 0.89), 8), 300); renderGraphCanvas(); }, { passive: false });
+      cv.addEventListener('pointerdown', (e) => { gState.drag = true; gState.last = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+      cv.addEventListener('pointermove', (e) => {
+        const r = cv.getBoundingClientRect();
+        const wx = gState.cx + (e.clientX - r.left - r.width / 2) / gState.scale;
+        const wy = gState.cy - (e.clientY - r.top - r.height / 2) / gState.scale;
+        document.getElementById('graph-readout').textContent = `x: ${wx.toFixed(2)}, y: ${wy.toFixed(2)}`;
+        if (gState.drag && gState.last) {
+          gState.cx -= (e.clientX - gState.last.x) / gState.scale;
+          gState.cy += (e.clientY - gState.last.y) / gState.scale;
+          gState.last = { x: e.clientX, y: e.clientY };
+          renderGraphCanvas();
+        }
+      });
+      cv.addEventListener('pointerup', () => { gState.drag = false; gState.last = null; renderGraphCanvas(); });
+    }
+
+    /* 5. SOLVERS */
+    let sTab = 'calc', degMode = 'DEG', calcHist = [], ucDeg = 45;
+    function renderSolvers() {
+      const body = document.getElementById('solvers-body');
+      const tabs = [
+        { id: 'calc', label: 'ژمێرەری زانستی' }, { id: 'complex', label: 'ژمارە ئاوێتەکان' },
+        { id: 'quad', label: 'هاوکێشەی دووجا' }, { id: 'sys', label: 'سیستەمی (2×2)' },
+        { id: 'ineq', label: 'لاسەنگە و نیشانە' }, { id: 'unit', label: 'بازنەی یەکە' }
+      ];
+      body.innerHTML = `<div class="subtabs">${tabs.map((t) => `<button type="button" class="subtab-btn ${sTab === t.id ? 'active' : ''}" data-stab="${t.id}">${t.label}</button>`).join('')}</div><div id="solver-panel"></div>`;
+      const p = document.getElementById('solver-panel');
+      if (sTab === 'calc') {
+        p.innerHTML = `
+          <div class="preset-row"><span class="field-label">نموونەی ئامادە:</span>
+            <button type="button" class="preset-chip" data-cp="sin(30) + cos(60)" dir="ltr">sin(30)+cos(60)</button>
+            <button type="button" class="preset-chip" data-cp="√(144) + 2^3" dir="ltr">√(144)+2^3</button>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="field-label">دۆخی گۆشە:</span>
+              <button type="button" class="btn-outline btn-sm" id="deg-rad-btn" dir="ltr">${degMode}</button>
+            </div>
+            <div class="katex-preview-bar" dir="ltr"><span id="calc-prev"></span></div>
+            <div class="math-input-wrap">
+              <input type="text" id="calc-inp" class="input-control input-ltr" data-math-input placeholder="2sin(30) + √(16)">
+              <button type="button" class="btn-primary" id="calc-go">هەژمارکردن</button>
+            </div>
+            <div id="calc-out" class="step-box" hidden></div>
+            ${calcHist.length ? `<div style="margin-top:12px;"><strong>مێژوو:</strong>${calcHist.map((h) => `<div dir="ltr" style="font-family:var(--font-mono);font-size:0.85rem;">${h}</div>`).join('')}</div>` : ''}
+          </div>`;
+      } else if (sTab === 'complex') {
+        p.innerHTML = `
+          <div class="card">
+            <div class="grid-2" dir="ltr">
+              <div class="field-group"><label class="field-label">z1 = a + bi</label><div style="display:flex;gap:6px;"><input id="za" type="number" class="input-control" value="3"><input id="zb" type="number" class="input-control" value="4"></div></div>
+              <div class="field-group"><label class="field-label">z2 = c + di</label><div style="display:flex;gap:6px;"><input id="zc" type="number" class="input-control" value="1"><input id="zd" type="number" class="input-control" value="-2"></div></div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="btn-primary btn-sm" data-zop="add">z1+z2</button>
+              <button type="button" class="btn-primary btn-sm" data-zop="sub">z1-z2</button>
+              <button type="button" class="btn-primary btn-sm" data-zop="mul">z1×z2</button>
+              <button type="button" class="btn-primary btn-sm" data-zop="div">z1÷z2</button>
+              <button type="button" class="btn-outline btn-sm" data-zop="conj">هاوڕێکی z1</button>
+              <button type="button" class="btn-outline btn-sm" data-zop="mod">|z1|</button>
+            </div>
+            <div id="z-out" class="step-box" hidden></div>
+          </div>`;
+      } else if (sTab === 'quad') {
+        p.innerHTML = `
+          <div class="card">
+            <div class="grid-3" dir="ltr">
+              <div class="field-group"><label class="field-label">a</label><input id="qa" type="number" class="input-control" value="1"></div>
+              <div class="field-group"><label class="field-label">b</label><input id="qb" type="number" class="input-control" value="-5"></div>
+              <div class="field-group"><label class="field-label">c</label><input id="qc" type="number" class="input-control" value="6"></div>
+            </div>
+            <button type="button" class="btn-primary" id="quad-go">شیکارکردنی هاوکێشەی دووجا</button>
+            <div id="q-out" class="step-box" hidden></div>
+          </div>`;
+      } else if (sTab === 'sys') {
+        p.innerHTML = `
+          <div class="card">
+            <div class="grid-3" dir="ltr">
+              <input id="sa1" type="number" class="input-control" value="2"><input id="sb1" type="number" class="input-control" value="1"><input id="sc1" type="number" class="input-control" value="5">
+              <input id="sa2" type="number" class="input-control" value="1"><input id="sb2" type="number" class="input-control" value="-1"><input id="sc2" type="number" class="input-control" value="1">
+            </div>
+            <button type="button" class="btn-primary" id="sys-go" style="margin-top:10px;">شیکارکردن بە ڕێسای کرایمەر</button>
+            <div id="s-out" class="step-box" hidden></div>
+          </div>`;
+      } else if (sTab === 'ineq') {
+        p.innerHTML = `
+          <div class="card">
+            <div class="grid-2" style="margin-bottom:10px;">
+              <select id="ikind" class="select-control"><option value="quad">ax² + bx + c</option><option value="rat">(ax + b) / (cx + d)</option></select>
+              <select id="iop" class="select-control" dir="ltr"><option value=">=">≥ 0</option><option value=">">&gt; 0</option><option value="<=">≤ 0</option><option value="<">&lt; 0</option></select>
+            </div>
+            <div class="grid-2" dir="ltr">
+              <input id="ia" type="number" class="input-control" value="1"><input id="ib" type="number" class="input-control" value="-5">
+              <input id="ic" type="number" class="input-control" value="6"><input id="id" type="number" class="input-control" value="1">
+            </div>
+            <button type="button" class="btn-primary" id="ineq-go" style="margin-top:10px;">شیکارکردن و هێڵی نیشانەکان</button>
+            <div id="in-out" class="step-box" hidden></div>
+          </div>`;
+      } else if (sTab === 'unit') {
+        const a = ((ucDeg % 360) + 360) % 360, rad = a * Math.PI / 180;
+        const px = 130 + 95 * Math.cos(rad), py = 130 - 95 * Math.sin(rad);
+        p.innerHTML = `
+          <div class="preset-row">${[0, 30, 45, 60, 90, 180, 270].map((d) => `<button type="button" class="preset-chip" data-ua="${d}" dir="ltr">${d}°</button>`).join('')}</div>
+          <div class="card unit-circle-wrap">
+            <svg viewBox="0 0 260 260" width="260" height="260" style="max-width:100%;margin:auto;" dir="ltr">
+              <line x1="15" y1="130" x2="245" y2="130" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <line x1="130" y1="15" x2="130" y2="245" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <circle cx="130" cy="130" r="95" fill="none" stroke="var(--accent)" stroke-width="2"/>
+              <line x1="130" y1="130" x2="${px}" y2="${py}" stroke="var(--cyan-ice)" stroke-width="2.5"/>
+              <circle cx="${px}" cy="${py}" r="6" fill="var(--accent)"/>
+            </svg>
+            <div>
+              <label class="field-label">گۆشە: <strong dir="ltr">${a}°</strong></label>
+              <input id="uc-slider" type="range" min="0" max="360" value="${a}" style="width:100%;min-height:44px;">
+              <div class="step-box" dir="ltr">
+                <div>sin(${a}°) = ${Number(Math.sin(rad).toFixed(4))}</div>
+                <div>cos(${a}°) = ${Number(Math.cos(rad).toFixed(4))}</div>
+                <div>tan(${a}°) = ${Math.abs(Math.cos(rad)) < 1e-9 ? 'نادیار' : Number(Math.tan(rad).toFixed(4))}</div>
+              </div>
+            </div>
+          </div>`;
+      }
+    }
+
+    function initSolvers() {
+      const body = document.getElementById('solvers-body');
+      renderSolvers();
+      body.addEventListener('click', (e) => {
+        const tb = e.target.closest('[data-stab]'); if (tb) { sTab = tb.dataset.stab; renderSolvers(); return; }
+        if (e.target.id === 'deg-rad-btn') { degMode = degMode === 'DEG' ? 'RAD' : 'DEG'; renderSolvers(); return; }
+        const cp = e.target.closest('[data-cp]'); if (cp) { const i = document.getElementById('calc-inp'); i.value = cp.dataset.cp; i.dispatchEvent(new Event('input', { bubbles: true })); return; }
+        if (e.target.id === 'calc-go') {
+          const val = document.getElementById('calc-inp').value, out = document.getElementById('calc-out'); out.hidden = false;
+          if (!val.trim() || hasUnsupportedEvalSymbols(val)) { out.innerHTML = '<div class="msg-error">تکایە هاوکێشەکە بە دروستی بنووسە</div>'; return; }
+          const norm = normalizeMathInput(val, { allowThetaAsX: false });
+          if (norm.includes('θ')) { out.innerHTML = '<div class="msg-error">گۆڕاوی θ نەناسراوە لە ژمێرەردا.</div>'; return; }
+          try {
+            let r;
+            if (window.math) {
+              const scope = degMode === 'DEG' ? {
+                sin: (x) => Math.sin(x * Math.PI / 180), cos: (x) => Math.cos(x * Math.PI / 180), tan: (x) => Math.tan(x * Math.PI / 180),
+                csc: (x) => 1 / Math.sin(x * Math.PI / 180), sec: (x) => 1 / Math.cos(x * Math.PI / 180), cot: (x) => 1 / Math.tan(x * Math.PI / 180),
+                asin: (x) => Math.asin(x) * 180 / Math.PI, acos: (x) => Math.acos(x) * 180 / Math.PI, atan: (x) => Math.atan(x) * 180 / Math.PI
+              } : {};
+              r = window.math.evaluate(norm, scope);
+            } else {
+              r = evalPureMath(norm, {}, degMode);
+            }
+            const str = typeof r === 'number' ? (Math.abs(r) < 1e-12 ? '0' : Number(r.toFixed(6)).toString()) : String(r);
+            out.innerHTML = `<div class="msg-ok" dir="ltr">= ${str}</div>`;
+            calcHist.unshift(`${val} = ${str}`); calcHist = calcHist.slice(0, 5);
+          } catch (_) { out.innerHTML = '<div class="msg-error">تکایە هاوکێشەکە بە دروستی بنووسە</div>'; }
+          return;
+        }
+        const zop = e.target.closest('[data-zop]');
+        if (zop) {
+          const a = Number(document.getElementById('za').value), b = Number(document.getElementById('zb').value);
+          const c = Number(document.getElementById('zc').value), d = Number(document.getElementById('zd').value);
+          const op = zop.dataset.zop, out = document.getElementById('z-out'); out.hidden = false;
+          let res = '';
+          if (op === 'add') res = `${a + c} + (${b + d})i`;
+          else if (op === 'sub') res = `${a - c} + (${b - d})i`;
+          else if (op === 'mul') res = `${a * c - b * d} + (${a * d + b * c})i`;
+          else if (op === 'div') { const dn = c * c + d * d; res = dn ? `${((a * c + b * d) / dn).toFixed(3)} + (${((b * c - a * d) / dn).toFixed(3)})i` : 'دابەشکردن بە سفر ناکرێت'; }
+          else if (op === 'conj') res = `${a} - (${b})i`;
+          else if (op === 'mod') res = `${Math.sqrt(a * a + b * b).toFixed(4)}`;
+          out.innerHTML = `<div class="msg-ok" dir="ltr">${res}</div>`;
+          return;
+        }
+        if (e.target.id === 'quad-go') {
+          const a = Number(document.getElementById('qa').value), b = Number(document.getElementById('qb').value), c = Number(document.getElementById('qc').value);
+          const out = document.getElementById('q-out'); out.hidden = false;
+          const del = b * b - 4 * a * c;
+          if (del >= 0) {
+            const x1 = ((-b + Math.sqrt(del)) / (2 * a)).toFixed(4), x2 = ((-b - Math.sqrt(del)) / (2 * a)).toFixed(4);
+            out.innerHTML = `<div class="msg-ok" dir="ltr">Δ = ${del} | x₁ = ${x1}, x₂ = ${x2}</div>`;
+          } else {
+            const re = (-b / (2 * a)).toFixed(4), im = (Math.sqrt(-del) / (2 * a)).toFixed(4);
+            out.innerHTML = `<div class="msg-ok" dir="ltr">Δ = ${del} | x = ${re} ± ${im}i</div>`;
+          }
+          return;
+        }
+        if (e.target.id === 'sys-go') {
+          const a1 = Number(document.getElementById('sa1').value), b1 = Number(document.getElementById('sb1').value), c1 = Number(document.getElementById('sc1').value);
+          const a2 = Number(document.getElementById('sa2').value), b2 = Number(document.getElementById('sb2').value), c2 = Number(document.getElementById('sc2').value);
+          const D = a1 * b2 - a2 * b1, Dx = c1 * b2 - c2 * b1, Dy = a1 * c2 - a2 * c1, out = document.getElementById('s-out'); out.hidden = false;
+          if (D !== 0) out.innerHTML = `<div class="msg-ok" dir="ltr">D=${D}, x=${(Dx / D).toFixed(4)}, y=${(Dy / D).toFixed(4)}</div>`;
+          else out.innerHTML = `<div class="msg-error">${Dx === 0 && Dy === 0 ? 'بێکۆتا شیکاری هەیە' : 'هیچ شیکارێکی نییە'}</div>`;
+          return;
+        }
+        if (e.target.id === 'ineq-go') {
+          const a = Number(document.getElementById('ia').value), b = Number(document.getElementById('ib').value), c = Number(document.getElementById('ic').value);
+          const op = document.getElementById('iop').value, out = document.getElementById('in-out'); out.hidden = false;
+          const del = b * b - 4 * a * c;
+          if (del > 0) {
+            const r1 = Math.min((-b - Math.sqrt(del)) / (2 * a), (-b + Math.sqrt(del)) / (2 * a));
+            const r2 = Math.max((-b - Math.sqrt(del)) / (2 * a), (-b + Math.sqrt(del)) / (2 * a));
+            const ans = (op.includes('>')) ? `(-∞, ${r1.toFixed(2)}] ∪ [${r2.toFixed(2)}, +∞)` : `[${r1.toFixed(2)}, ${r2.toFixed(2)}]`;
+            out.innerHTML = `<div class="msg-ok" dir="ltr">x ∈ ${ans}</div>`;
+          } else out.innerHTML = `<div class="msg-ok" dir="ltr">Δ = ${del}</div>`;
+          return;
+        }
+        const ua = e.target.closest('[data-ua]'); if (ua) { ucDeg = Number(ua.dataset.ua); renderSolvers(); }
+      });
+      body.addEventListener('input', (e) => {
+        if (e.target.id === 'calc-inp') {
+          const prev = document.getElementById('calc-prev');
+          if (prev) renderMath(prev, toLatexPreview(e.target.value), false);
+        }
+        if (e.target.id === 'uc-slider') { ucDeg = Number(e.target.value); renderSolvers(); }
+      });
+    }
+
+    /* 6. APP SHELL, VAULT, KARZAN, EXAM */
+    const state = { activeWindow: null, theme: 'light', bookmarks: [], karzanDone: [], exam: { mode: 'chapter', chapterId: 'ch1', questions: [], idx: 0, answers: {}, missedIds: [], secondsLeft: 300, timerId: null, finished: false } };
+    function safeGet(k, fb) { try { const r = localStorage.getItem('m11:v1:' + k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+    function safeSet(k, v) { try { localStorage.setItem('m11:v1:' + k, JSON.stringify(v)); } catch (_) {} }
+    function renderMath(el, tex, disp = false) {
+      if (!el) return;
+      if (window.katex) { try { window.katex.render(tex, el, { displayMode: disp, throwOnError: false }); return; } catch (_) {} }
+      el.textContent = tex;
+    }
+
+    function openWindow(name) {
+      closeAllWindows(false);
+      const win = document.getElementById('win-' + name), bd = document.getElementById('window-backdrop');
+      if (!win) return;
+      win.hidden = false; if (bd) bd.hidden = false;
+      state.activeWindow = name;
+      document.querySelectorAll('.dock-item').forEach((b) => b.classList.toggle('active', b.dataset.dockTarget === name));
+      pauseScene();
+      if (name === 'grapher') requestAnimationFrame(renderGraphCanvas);
+      if (name === 'vault') renderVault();
+      if (name === 'karzan') renderKarzan();
+      if (name === 'exam') renderExam();
+    }
+
+    function closeAllWindows(resume = true) {
+      document.querySelectorAll('.app-window').forEach((w) => { w.hidden = true; });
+      const bd = document.getElementById('window-backdrop'); if (bd) bd.hidden = true;
+      state.activeWindow = null;
+      document.querySelectorAll('.dock-item').forEach((b) => b.classList.toggle('active', b.dataset.dockTarget === 'home'));
+      hideKb();
+      if (resume) resumeScene();
+    }
+
+    let vTab = 'formulas', vQ = '', vCh = 'all';
+    function renderVault() {
+      const body = document.getElementById('vault-body');
+      body.innerHTML = `
+        <div class="notice-banner">ئەم پێرستە پێویستی بە پێداچوونەوەی مامۆستا هەیە.</div>
+        <div class="subtabs">
+          <button type="button" class="subtab-btn ${vTab === 'formulas' ? 'active' : ''}" data-vt="formulas">یاساکان</button>
+          <button type="button" class="subtab-btn ${vTab === 'bookmarks' ? 'active' : ''}" data-vt="bookmarks">دڵخوازەکان (${state.bookmarks.length})</button>
+          <button type="button" class="subtab-btn ${vTab === 'glossary' ? 'active' : ''}" data-vt="glossary">فەرهەنگۆک</button>
+        </div>
+        <div id="vault-search-bar" class="grid-2" style="margin-bottom:14px;">
+          <input type="search" id="v-search" class="input-control" placeholder="گەڕان..." value="${vQ.replace(/"/g, '&quot;')}">
+          <select id="v-ch" class="select-control"><option value="all">هەموو بەشەکان</option>${chapters.map((c) => `<option value="${c.id}" ${vCh === c.id ? 'selected' : ''}>بەشی ${c.num}: ${c.title}</option>`).join('')}</select>
+        </div>
+        <div id="v-out"></div>
+      `;
+      const out = document.getElementById('v-out'), q = vQ.trim().toLowerCase();
+      if (vTab === 'glossary') {
+        out.innerHTML = `<div class="grid-2">${glossary.filter((g) => !q || g.ku.includes(q) || g.en.toLowerCase().includes(q)).map((g) => `<div class="formula-card"><div class="formula-head"><strong>${g.ku}</strong><span class="window-code" dir="ltr">${g.en}</span></div><p style="margin:0;color:var(--text-muted);font-size:0.88rem;">${g.def}</p></div>`).join('')}</div>`;
+        return;
+      }
+      const list = [];
+      chapters.forEach((ch) => {
+        if (vCh !== 'all' && ch.id !== vCh) return;
+        ch.formulas.forEach((f) => {
+          const bm = state.bookmarks.includes(f.id);
+          if (vTab === 'bookmarks' && !bm) return;
+          if (!q || f.title.includes(q) || f.note.includes(q)) list.push({ ch, f, bm });
+        });
+      });
+      out.innerHTML = `<div class="grid-2">${list.map(({ ch, f, bm }) => `
+        <article class="formula-card" data-fcard="${f.id}" tabindex="0">
+          <div class="formula-head">
+            <div><span class="window-code">بەشی ${ch.num} · ${ch.title}</span><h3 style="margin:0;font-size:0.96rem;">${f.title}</h3></div>
+            <button type="button" class="btn-ghost btn-sm" data-bm="${f.id}">${bm ? '★ لادان' : '☆ دڵخواز'}</button>
+          </div>
+          <div class="formula-math-box" dir="ltr"><span class="k-slot" data-tex="${f.latex.replace(/"/g, '&quot;')}"></span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">${f.note}</p>
+            <span class="formula-toggle-hint">کلیک بکە بۆ ڕوونکردنەوە ▾</span>
+          </div>
+          <div class="formula-detail" hidden>
+            <div><strong>ڕوونکردنەوە:</strong> ${f.detail}</div>
+            <div class="step-line">
+              <strong>نموونەی شیکارکراو:</strong>
+              <div dir="ltr" style="margin:4px 0;"><span class="k-slot" data-tex="${f.exampleLatex.replace(/"/g, '&quot;')}"></span></div>
+              <div style="color:var(--text-muted);">${f.exampleSteps}</div>
+            </div>
+          </div>
+        </article>`).join('')}</div>`;
+      out.querySelectorAll('.k-slot').forEach((s) => renderMath(s, s.dataset.tex, true));
+    }
+
+    function renderKarzan() {
+      const body = document.getElementById('karzan-body');
+      const allL = chapters.flatMap((c) => c.lessons);
+      const done = allL.filter((l) => state.karzanDone.includes(l.id)).length;
+      const pct = Math.round((done / allL.length) * 100);
+      body.innerHTML = `
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div><h3 style="margin:0;">کەناڵی فەرمی مامۆستا کارزان نەجمەدین</h3></div>
+            <a href="https://www.youtube.com/@KarzanMath82" target="_blank" rel="noopener noreferrer" class="btn-primary">بڕۆ بۆ کەناڵی یوتیوب</a>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        ${chapters.map((ch) => `
+          <div class="card" style="margin-bottom:10px;">
+            <h4 style="margin:0 0 8px;">بەشی ${ch.num}: ${ch.title}</h4>
+            ${ch.lessons.map((l) => `
+              <div class="lesson-row">
+                <label class="lesson-check-label"><input type="checkbox" data-lid="${l.id}" ${state.karzanDone.includes(l.id) ? 'checked' : ''}><span><strong>${l.title}</strong><br><small style="color:var(--text-muted);">${l.notes}</small></span></label>
+                <a href="https://www.youtube.com/@KarzanMath82/search?query=${encodeURIComponent(l.title)}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">گەڕان لە کەناڵەکەی</a>
+              </div>`).join('')}
+          </div>`).join('')}`;
+    }
+
+    function renderExam() {
+      const body = document.getElementById('exam-body'), ex = state.exam;
+      if (!ex.questions.length || ex.finished) {
+        body.innerHTML = `
+          <div class="notice-banner">هەموو پرسیارەکان <strong>پرسیاری ڕاهێنان</strong>ن.</div>
+          ${ex.finished && ex.questions.length ? `<div class="msg-ok" style="margin-bottom:12px;">ئەنجام: ${ex.questions.filter((q) => ex.answers[q.id] === q.correctIndex).length} / ${ex.questions.length}</div>` : ''}
+          <div class="grid-2">
+            <div class="card">
+              <select id="ex-ch" class="select-control" style="margin-bottom:10px;">${chapters.map((c) => `<option value="${c.id}">بەشی ${c.num}: ${c.title}</option>`).join('')}</select>
+              <button type="button" class="btn-primary" id="ex-start-ch">دەستپێکردنی تاقیکردنەوەی بەش</button>
+            </div>
+            <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+              <button type="button" class="btn-outline" id="ex-start-mix">تاقیکردنەوەی گشتی (تێکەڵاو)</button>
+              <button type="button" class="btn-outline" id="ex-start-mis" ${ex.missedIds.length ? '' : 'disabled'}>هەڵەکانم (${ex.missedIds.length})</button>
+            </div>
+          </div>`;
+        return;
+      }
+      const q = ex.questions[ex.idx], picked = ex.answers[q.id], ans = typeof picked === 'number';
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span class="window-code" dir="ltr">${ex.idx + 1} / ${ex.questions.length}</span><button type="button" class="btn-ghost btn-sm" id="ex-end">تەواوکردن</button></div>
+        <div class="card">
+          <h3 style="margin:0 0 10px;">${q.q}</h3>
+          <div class="formula-math-box" dir="ltr" style="margin-bottom:10px;"><span class="k-slot" data-tex="${q.qLatex.replace(/"/g, '&quot;')}"></span></div>
+          ${q.options.map((o, i) => `<button type="button" class="quiz-option ${ans ? (i === q.correctIndex ? 'correct' : (i === picked ? 'wrong' : '')) : ''}" data-opt="${i}" ${ans ? 'disabled' : ''}>${o}</button>`).join('')}
+          ${ans ? `<div class="step-box"><div class="step-line">${q.explanation}</div><small style="color:var(--text-muted);">${q.trapNote}</small></div>` : ''}
+          <div style="display:flex;justify-content:space-between;margin-top:12px;">
+            <button type="button" class="btn-outline" id="ex-prev" ${ex.idx === 0 ? 'disabled' : ''}>پێشوو</button>
+            <button type="button" class="btn-primary" id="ex-next">${ex.idx < ex.questions.length - 1 ? 'دواتر' : 'ئەنجام'}</button>
+          </div>
+        </div>`;
+      body.querySelectorAll('.k-slot').forEach((s) => renderMath(s, s.dataset.tex, true));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      state.bookmarks = safeGet('bookmarks', []);
+      state.karzanDone = safeGet('karzanDone', []);
+      state.exam.missedIds = safeGet('missedIds', []);
+      if (!window.katex) document.getElementById('cdn-warning-banner').hidden = false;
+
+      initScene('hero-canvas');
+      initGrapher();
+      initSolvers();
+      renderKeyboard();
+
+      document.getElementById('math-keyboard').addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+      document.getElementById('math-keyboard').addEventListener('click', (e) => {
+        const t = e.target.closest('[data-kb-tab]'); if (t) { activeKbTab = t.dataset.kbTab; renderKeyboard(); return; }
+        const k = e.target.closest('[data-kb-key]'); if (k) { const key = (KB_TABS.find((x) => x.id === activeKbTab) || KB_TABS[0]).keys[Number(k.dataset.kbKey)]; if (key) insertKbText(key.insert, key.offset || 0); return; }
+        const act = e.target.closest('[data-kb-act]'); if (!act) return;
+        const a = act.dataset.kbAct;
+        if (a === 'hide') hideKb();
+        else if (a === 'sys') { useSysKb = !useSysKb; if (activeInput) activeInput.setAttribute('inputmode', useSysKb ? 'text' : 'none'); renderKeyboard(); }
+        else if (a === 'clear' && activeInput) { activeInput.value = ''; activeInput.dispatchEvent(new Event('input', { bubbles: true })); }
+        else if (a === 'back' && activeInput) { const p = activeInput.selectionStart || 0; if (p > 0) { activeInput.value = activeInput.value.slice(0, p - 1) + activeInput.value.slice(p); activeInput.setSelectionRange(p - 1, p - 1); activeInput.dispatchEvent(new Event('input', { bubbles: true })); } }
+      });
+
+      document.addEventListener('focusin', (e) => { if (e.target.matches('[data-math-input]') && !useSysKb) showKb(e.target); });
+      document.addEventListener('click', (e) => {
+        const ow = e.target.closest('[data-open-window]'); if (ow) { openWindow(ow.dataset.openWindow); return; }
+        const dt = e.target.closest('[data-dock-target]'); if (dt) { if (dt.dataset.dockTarget === 'home') closeAllWindows(true); else openWindow(dt.dataset.dockTarget); return; }
+        if (e.target.closest('[data-close-window]') || e.target.id === 'window-backdrop') { closeAllWindows(true); return; }
+        if (e.target.closest('#theme-toggle-btn')) { state.theme = state.theme === 'light' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', state.theme); return; }
+        if (e.target.id === 'dismiss-cdn-banner') { document.getElementById('cdn-warning-banner').hidden = true; return; }
+        if (e.target.id === 'print-vault-btn') { window.print(); return; }
+        const vt = e.target.closest('[data-vt]'); if (vt) { vTab = vt.dataset.vt; renderVault(); return; }
+        const fc = e.target.closest('[data-fcard]');
+        if (fc && !e.target.closest('[data-bm]')) {
+          const det = fc.querySelector('.formula-detail');
+          const hint = fc.querySelector('.formula-toggle-hint');
+          if (det) {
+            det.hidden = !det.hidden;
+            if (hint) hint.textContent = det.hidden ? 'کلیک بکە بۆ ڕوونکردنەوە ▾' : 'داخستن ▴';
+          }
+          return;
+        }
+        const bm = e.target.closest('[data-bm]'); if (bm) { const id = bm.dataset.bm; state.bookmarks = state.bookmarks.includes(id) ? state.bookmarks.filter((x) => x !== id) : [...state.bookmarks, id]; safeSet('bookmarks', state.bookmarks); renderVault(); return; }
+        if (e.target.id === 'ex-start-ch') { state.exam.questions = questions.filter((q) => q.chapterId === document.getElementById('ex-ch').value); state.exam.idx = 0; state.exam.answers = {}; state.exam.finished = false; renderExam(); return; }
+        if (e.target.id === 'ex-start-mix') { state.exam.questions = [...questions].sort(() => Math.random() - 0.5).slice(0, 14); state.exam.idx = 0; state.exam.answers = {}; state.exam.finished = false; renderExam(); return; }
+        if (e.target.id === 'ex-start-mis') { state.exam.questions = questions.filter((q) => state.exam.missedIds.includes(q.id)); state.exam.idx = 0; state.exam.answers = {}; state.exam.finished = false; renderExam(); return; }
+        const opt = e.target.closest('[data-opt]'); if (opt) { const q = state.exam.questions[state.exam.idx]; const i = Number(opt.dataset.opt); state.exam.answers[q.id] = i; if (i !== q.correctIndex && !state.exam.missedIds.includes(q.id)) { state.exam.missedIds.push(q.id); safeSet('missedIds', state.exam.missedIds); } renderExam(); return; }
+        if (e.target.id === 'ex-prev' && state.exam.idx > 0) { state.exam.idx--; renderExam(); return; }
+        if (e.target.id === 'ex-next') { if (state.exam.idx < state.exam.questions.length - 1) state.exam.idx++; else state.exam.finished = true; renderExam(); return; }
+        if (e.target.id === 'ex-end') { state.exam.finished = true; renderExam(); }
+      });
+      document.addEventListener('input', (e) => { if (e.target.id === 'v-search') { vQ = e.target.value; renderVault(); } });
+      document.addEventListener('change', (e) => {
+        if (e.target.id === 'v-ch') { vCh = e.target.value; renderVault(); }
+        const lid = e.target.closest('[data-lid]');
+        if (lid) { if (lid.checked) { if (!state.karzanDone.includes(lid.dataset.lid)) state.karzanDone.push(lid.dataset.lid); } else { state.karzanDone = state.karzanDone.filter((x) => x !== lid.dataset.lid); } safeSet('karzanDone', state.karzanDone); renderKarzan(); }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
